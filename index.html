@@ -20,7 +20,12 @@
   <meta property="og:locale:alternate" content="pl_PL">
   <meta property="og:title" content="Osvaldo Felix, Agent, Katharina Garrard">
   <meta property="og:description" content="Konzerte, Shows und Booking von Katharina Garrard. „Eine Stimme – viele Saiten“: Violine, Gesang und Klavier. Booking über Osvaldo Felix (O-Felix Booking & Management), Agent von Katharina Garrard. Verfügbar für internationale Events.">
-  <meta property="og:image" content="assets/og-katharina.jpg">
+  <meta property="og:image" content="https://katharinagarrard.github.io/katharina-garrard-site/assets/og-katharina.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Katharina Garrard · Voice of Violin">
+  <meta name="twitter:image" content="https://katharinagarrard.github.io/katharina-garrard-site/assets/og-katharina.jpg">
   <meta property="og:url" content="https://katharinagarrard.github.io/katharina-garrard-site/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Osvaldo Felix, Agent, Katharina Garrard">
@@ -101,6 +106,14 @@
         });
         var ogl = document.querySelector('meta[property="og:locale"]');
         if (ogl && locales[lang]) ogl.setAttribute("content", locales[lang]);
+        document.querySelectorAll('meta[property="og:locale:alternate"]').forEach(function (m) { m.parentNode.removeChild(m); });
+        Object.keys(locales).forEach(function (k) {
+          if (k === lang) return;
+          var m = document.createElement("meta");
+          m.setAttribute("property", "og:locale:alternate");
+          m.setAttribute("content", locales[k]);
+          document.head.appendChild(m);
+        });
       }
       window.kgApplyHeadMeta = applyHeadMeta;
       var q = new URLSearchParams(location.search).get("lang");
@@ -324,8 +337,8 @@
     /* hero */
     .hero { padding: clamp(36px, 6vw, 88px) 0 24px; }
     .hero-grid {
-      display: grid; grid-template-columns: 1.05fr .95fr;
-      gap: clamp(28px, 5vw, 72px); align-items: start;
+      display: grid; grid-template-columns: .9fr 1.1fr;
+      gap: 0; align-items: center;
     }
     h1 { font-size: clamp(3.3rem, 8.4vw, 7rem); letter-spacing: -.05em; }
     h1 em { font-style: italic; color: var(--gold-2); font-weight: 500; }
@@ -348,22 +361,22 @@
     .stats span { display: block; color: var(--muted); font-size: .82rem; max-width: 22ch; line-height: 1.4; margin-top: 4px; }
     .portrait {
       position: relative;
-      align-self: start;
+      align-self: stretch;
       width: 100%;
+      margin: 0;
     }
     .portrait img {
+      display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 1600 / 1109;
+      aspect-ratio: 954 / 1080;
       object-fit: contain;
-      object-position: center;
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-    }
-    .portrait figcaption {
-      position: absolute; left: 16px; bottom: 16px;
-      font-size: .7rem; letter-spacing: .12em; text-transform: uppercase;
-      color: var(--cream); background: rgba(14,12,11,.55); padding: 6px 10px;
+      border: 0;
+      box-shadow: none;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.55) 14%, #000 34%), linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.55) 14%, #000 34%), linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%);
+      mask-composite: intersect;
     }
 
     /* proof bar */
@@ -528,7 +541,8 @@
       align-items: flex-start;
     }
     .socials { display: flex; flex-wrap: wrap; gap: 6px 16px; }
-    .socials a { color: var(--cream); text-decoration: none; }
+    .socials a { color: var(--cream); text-decoration: none; display: inline-flex; align-items: center; gap: 7px; }
+    .socials .soc-ico { flex: 0 0 auto; }
     .socials a:hover { color: var(--gold-2); }
 
     .dock {
@@ -574,7 +588,15 @@
         padding: 16px 20px 22px;
       }
       .dock { display: block; }
-      .portrait img { aspect-ratio: 1600 / 1109; }
+      .hero-grid { gap: 20px; }
+      .portrait { order: -1; }
+      .portrait img {
+        aspect-ratio: 954 / 1080;
+        -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 72%, transparent 100%);
+        -webkit-mask-composite: source-over;
+        mask-image: linear-gradient(to bottom, #000 0, #000 72%, transparent 100%);
+        mask-composite: add;
+      }
     }
     @media (max-width: 560px) {
       .channels, .destinations { grid-template-columns: 1fr; }
@@ -660,43 +682,15 @@
           <p style="font-size:.88rem;margin:8px 0 0"><span data-i="de">Nennen Sie uns Ihren Wunschtermin. Wir prüfen die Verfügbarkeit und melden uns rasch. Gage auf Anfrage.</span><span data-i="en">Tell us your preferred date. We will check availability and get back to you promptly. Fee on request.</span><span data-i="pt">Diga-nos a data desejada. Verificamos a disponibilidade e respondemos rapidamente. Cachê sob consulta.</span><span data-i="fr">Indiquez-nous la date souhaitée. Nous vérifions les disponibilités et revenons rapidement vers vous. Cachet sur demande.</span><span data-i="da">Fortæl os den ønskede dato. Vi tjekker ledighed og vender hurtigt tilbage. Honorar efter aftale.</span><span data-i="es">Indíquenos la fecha deseada. Comprobamos la disponibilidad y le respondemos con rapidez. Cachet a consultar.</span><span data-i="it">Indicaci la data desiderata. Verifichiamo la disponibilità e ti rispondiamo rapidamente. Cachet su richiesta.</span><span data-i="nl">Laat ons de gewenste datum weten. Wij controleren de beschikbaarheid en reageren snel. Gage op aanvraag.</span><span data-i="sv">Berätta önskat datum. Vi kontrollerar tillgängligheten och återkommer snabbt. Gage på förfrågan.</span><span data-i="no">Oppgi ønsket dato. Vi sjekker ledighet og svarer raskt. Honorar etter avtale.</span><span data-i="pl">Podaj proszę żądany termin. Sprawdzimy dostępność i szybko się odezwiemy. Honorarium na zapytanie.</span></p>
         </div>
         <figure class="portrait">
-          <img src="assets/hero-portrait.jpg" width="1600" height="1109" alt="Katharina Garrard, Schwarz-Weiss-Porträt mit Violine">
-          <figcaption>Voice of Violin</figcaption>
+          <img src="assets/hero-color.jpg" width="954" height="1080" fetchpriority="high" alt="Katharina Garrard spielt Violine vor magentafarbenem Hintergrund">
         </figure>
       </div>
-          <div class="stats">            <div>              <strong data-i="de">100.000</strong>
-            <strong data-i="en">100,000</strong>
-            <strong data-i="pt">100.000</strong>
-            <strong data-i="fr">100&nbsp;000</strong>
-            <strong data-i="da">100.000</strong><strong data-i="es">100.000</strong><strong data-i="it">100.000</strong><strong data-i="nl">100.000</strong><strong data-i="sv">100&nbsp;000</strong><strong data-i="no">100&nbsp;000</strong><strong data-i="pl">100&nbsp;000</strong>              <span data-i="de">Publikum bei der ZDF-Silvestergala am Brandenburger Tor</span>
-            <span data-i="en">Audience at the ZDF New Year’s Eve gala, Brandenburg Gate</span>
-            <span data-i="pt">Público na gala de Ano-Novo da ZDF no Portão de Brandemburgo</span>
-            <span data-i="fr">Public du gala du Nouvel An ZDF à la porte de Brandebourg</span>
-            <span data-i="da">Publikum ved ZDF’s nytårsgala ved Brandenburger Tor</span><span data-i="es">Público en la gala de Fin de Año de la ZDF en la Puerta de Brandeburgo</span><span data-i="it">Pubblico alla gala di Capodanno ZDF alla Porta di Brandeburgo</span><span data-i="nl">Publiek bij de ZDF-oudjaarsgala aan de Brandenburger Tor</span><span data-i="sv">Publik vid ZDF:s nyårsgala vid Brandenburger Tor</span><span data-i="no">Publikum ved ZDFs nyttårsgala ved Brandenburger Tor</span><span data-i="pl">Publiczność na gali noworocznej ZDF przy Bramie Brandenburskiej</span>            </div>            <div>              <strong data-i="de">148.016</strong>
-            <strong data-i="en">148,016</strong>
-            <strong data-i="pt">148.016</strong>
-            <strong data-i="fr">148&nbsp;016</strong>
-            <strong data-i="da">148.016</strong><strong data-i="es">148.016</strong><strong data-i="it">148.016</strong><strong data-i="nl">148.016</strong><strong data-i="sv">148&nbsp;016</strong><strong data-i="no">148&nbsp;016</strong><strong data-i="pl">148&nbsp;016</strong>              <span data-i="de">Aufrufe für „Queen of the Night“ auf YouTube</span>
-            <span data-i="en">Views for “Queen of the Night” on YouTube</span>
-            <span data-i="pt">Visualizações de “Queen of the Night” no YouTube</span>
-            <span data-i="fr">Vues pour « Queen of the Night » sur YouTube</span>
-            <span data-i="da">Visninger af »Queen of the Night« på YouTube</span><span data-i="es">Reproducciones de “Queen of the Night” en YouTube</span><span data-i="it">Visualizzazioni di “Queen of the Night” su YouTube</span><span data-i="nl">Weergaven van “Queen of the Night” op YouTube</span><span data-i="sv">Visningar av “Queen of the Night” på YouTube</span><span data-i="no">Visninger av «Queen of the Night» på YouTube</span><span data-i="pl">Wyświetlenia „Queen of the Night” na YouTube</span>            </div>            <div>              <strong data-i="de">9.254</strong>
-            <strong data-i="en">9,254</strong>
-            <strong data-i="pt">9.254</strong>
-            <strong data-i="fr">9&nbsp;254</strong>
-            <strong data-i="da">9.254</strong><strong data-i="es">9.254</strong><strong data-i="it">9.254</strong><strong data-i="nl">9.254</strong><strong data-i="sv">9&nbsp;254</strong><strong data-i="no">9&nbsp;254</strong><strong data-i="pl">9&nbsp;254</strong>              <span data-i="de">monatliche Hörerinnen und Hörer auf Spotify</span>
-            <span data-i="en">monthly listeners on Spotify</span>
-            <span data-i="pt">ouvintes mensais no Spotify</span>
-            <span data-i="fr">auditeurs et auditrices mensuels sur Spotify</span>
-            <span data-i="da">månedlige lyttere på Spotify</span><span data-i="es">oyentes mensuales en Spotify</span><span data-i="it">ascoltatori mensili su Spotify</span><span data-i="nl">maandelijkse luisteraars op Spotify</span><span data-i="sv">månatliga lyssnare på Spotify</span><span data-i="no">månedlige lyttere på Spotify</span><span data-i="pl">miesięcznych słuchaczy na Spotify</span>            </div>            <div>              <strong data-i="de">422.305</strong>
-            <strong data-i="en">422,305</strong>
-            <strong data-i="pt">422.305</strong>
-            <strong data-i="fr">422&nbsp;305</strong>
-            <strong data-i="da">422.305</strong><strong data-i="es">422.305</strong><strong data-i="it">422.305</strong><strong data-i="nl">422.305</strong><strong data-i="sv">422&nbsp;305</strong><strong data-i="no">422&nbsp;305</strong><strong data-i="pl">422&nbsp;305</strong>              <span data-i="de">Aufrufe auf ihrem YouTube-Kanal</span>
-            <span data-i="en">views on her YouTube channel</span>
-            <span data-i="pt">visualizações no canal dela no YouTube</span>
-            <span data-i="fr">vues sur sa chaîne YouTube</span>
-            <span data-i="da">visninger på hendes YouTube-kanal</span><span data-i="es">reproducciones en su canal de YouTube</span><span data-i="it">visualizzazioni sul suo canale YouTube</span><span data-i="nl">weergaven op haar YouTube-kanaal</span><span data-i="sv">visningar på hennes YouTube-kanal</span><span data-i="no">visninger på hennes YouTube-kanal</span><span data-i="pl">wyświetleń na jej kanale YouTube</span>            </div>          </div>
+          <div class="stats">
+          <div><strong data-i="de">100.000</strong><strong data-i="en">100,000</strong><strong data-i="pt">100.000</strong><strong data-i="fr">100&nbsp;000</strong><strong data-i="da">100.000</strong><strong data-i="es">100.000</strong><strong data-i="it">100.000</strong><strong data-i="nl">100.000</strong><strong data-i="sv">100&nbsp;000</strong><strong data-i="no">100&nbsp;000</strong><strong data-i="pl">100&nbsp;000</strong><span data-i="de">Zuschauer bei der ZDF-Silvestergala</span><span data-i="en">viewers at the ZDF New Year’s Eve gala</span><span data-i="pt">espectadores na gala de Ano-Novo da ZDF</span><span data-i="fr">spectateurs au gala du Nouvel An ZDF</span><span data-i="da">tilskuere ved ZDF’s nytårsgala</span><span data-i="es">espectadores en la gala de Fin de Año de la ZDF</span><span data-i="it">spettatori alla gala di Capodanno ZDF</span><span data-i="nl">toeschouwers bij de ZDF-oudjaarsgala</span><span data-i="sv">åskådare vid ZDF:s nyårsgala</span><span data-i="no">tilskuere ved ZDFs nyttårsgala</span><span data-i="pl">widzów na gali noworocznej ZDF</span></div>
+          <div><strong data-i="de">über 420.000</strong><strong data-i="en">over 420,000</strong><strong data-i="pt">mais de 420.000</strong><strong data-i="fr">plus de 420&nbsp;000</strong><strong data-i="da">over 420.000</strong><strong data-i="es">más de 420.000</strong><strong data-i="it">oltre 420.000</strong><strong data-i="nl">meer dan 420.000</strong><strong data-i="sv">över 420&nbsp;000</strong><strong data-i="no">over 420&nbsp;000</strong><strong data-i="pl">ponad 420&nbsp;000</strong><span data-i="de">YouTube-Aufrufe</span><span data-i="en">YouTube views</span><span data-i="pt">visualizações no YouTube</span><span data-i="fr">vues sur YouTube</span><span data-i="da">visninger på YouTube</span><span data-i="es">reproducciones en YouTube</span><span data-i="it">visualizzazioni su YouTube</span><span data-i="nl">weergaven op YouTube</span><span data-i="sv">visningar på YouTube</span><span data-i="no">visninger på YouTube</span><span data-i="pl">wyświetleń na YouTube</span></div>
+          <div><strong data-i="de">über 145.000</strong><strong data-i="en">over 145,000</strong><strong data-i="pt">mais de 145.000</strong><strong data-i="fr">plus de 145&nbsp;000</strong><strong data-i="da">over 145.000</strong><strong data-i="es">más de 145.000</strong><strong data-i="it">oltre 145.000</strong><strong data-i="nl">meer dan 145.000</strong><strong data-i="sv">över 145&nbsp;000</strong><strong data-i="no">over 145&nbsp;000</strong><strong data-i="pl">ponad 145&nbsp;000</strong><span data-i="de">Aufrufe für „Queen of the Night“</span><span data-i="en">views for “Queen of the Night”</span><span data-i="pt">visualizações de “Queen of the Night”</span><span data-i="fr">vues pour « Queen of the Night »</span><span data-i="da">visninger af »Queen of the Night«</span><span data-i="es">reproducciones de “Queen of the Night”</span><span data-i="it">visualizzazioni di “Queen of the Night”</span><span data-i="nl">weergaven van “Queen of the Night”</span><span data-i="sv">visningar av “Queen of the Night”</span><span data-i="no">visninger av «Queen of the Night»</span><span data-i="pl">wyświetleń „Queen of the Night”</span></div>
+          <div><strong data-i="de">15.000</strong><strong data-i="en">15,000</strong><strong data-i="pt">15.000</strong><strong data-i="fr">15&nbsp;000</strong><strong data-i="da">15.000</strong><strong data-i="es">15.000</strong><strong data-i="it">15.000</strong><strong data-i="nl">15.000</strong><strong data-i="sv">15&nbsp;000</strong><strong data-i="no">15&nbsp;000</strong><strong data-i="pl">15&nbsp;000</strong><span data-i="de">Follower auf Instagram</span><span data-i="en">Instagram followers</span><span data-i="pt">seguidores no Instagram</span><span data-i="fr">abonnés sur Instagram</span><span data-i="da">følgere på Instagram</span><span data-i="es">seguidores en Instagram</span><span data-i="it">follower su Instagram</span><span data-i="nl">volgers op Instagram</span><span data-i="sv">följare på Instagram</span><span data-i="no">følgere på Instagram</span><span data-i="pl">obserwujących na Instagramie</span></div>
+        </div>
       </div>
     </section>
     <div class="proof">
@@ -752,17 +746,17 @@
             <p data-i="sv">Hennes första professionella violinutbildning började vid tolv års ålder vid Spezialschule für Musik “Hanns Eisler” i Berlin. Senare studerade hon sång vid Hochschule für Musik i Berlin och fördjupade sig i piano, rytm och scen. Det hon söker är ett eget språk: klassisk struktur, elektronisk puls, röst och violin i en enda bild.</p>
             <p data-i="no">Hennes første profesjonelle fiolinutdanning begynte som tolvåring ved Spezialschule für Musik «Hanns Eisler» i Berlin. Senere studerte hun sang ved Hochschule für Musik i Berlin og fordypet seg i klaver, rytme og scene. Det hun søker, er et språk som er hennes eget: klassisk struktur, elektronisk puls, stemme og fiolin i ett bilde.</p>
             <p data-i="pl">Jej pierwsza profesjonalna nauka gry na skrzypcach zaczęła się w wieku dwunastu lat w Spezialschule für Musik „Hanns Eisler” w Berlinie. Później studiowała śpiew w Hochschule für Musik w Berlinie i pogłębiała fortepian, rytm i pracę na scenie. Szuka własnego języka: klasyczna struktura, elektroniczny puls, głos i skrzypce w jednym obrazie.</p>
-          <p data-i="de">Auf Tourneen und Konzerten stand sie mit Michael Bublé, Josh Groban, Helene Fischer, Roland Kaiser, Alex Christensen und Gregorian auf der Bühne; im Fernsehen unter anderem mit Andrea Bocelli und Jennifer Lopez. Im Hansa Studio Berlin wirkte sie an Produktionen für Roland Kaiser, Udo Jürgens und Hape Kerkeling mit, außerdem an Film- und Fernseharbeiten wie „Ice Age 2“ und „Tatort“.</p>
-            <p data-i="en">On tour and in concert she has shared the stage with Michael Bublé, Josh Groban, Helene Fischer, Roland Kaiser, Alex Christensen and Gregorian; on television, among others, with Andrea Bocelli and Jennifer Lopez. At Hansa Studio Berlin she contributed to recordings for Roland Kaiser, Udo Jürgens and Hape Kerkeling, as well as to film and television work including Ice Age 2 and Tatort.</p>
-            <p data-i="pt">Em turnês e concertos, esteve no palco com Michael Bublé, Josh Groban, Helene Fischer, Roland Kaiser, Alex Christensen e Gregorian; na televisão, entre outros, com Andrea Bocelli e Jennifer Lopez. No Hansa Studio Berlin participou de produções para Roland Kaiser, Udo Jürgens e Hape Kerkeling, além de trabalhos para cinema e televisão como “Ice Age 2” e “Tatort”.</p>
-            <p data-i="fr">En tournée et en concert, elle a partagé la scène avec Michael Bublé, Josh Groban, Helene Fischer, Roland Kaiser, Alex Christensen et Gregorian ; à la télévision, notamment avec Andrea Bocelli et Jennifer Lopez. Au Hansa Studio Berlin, elle a participé à des productions pour Roland Kaiser, Udo Jürgens et Hape Kerkeling, ainsi qu’à des travaux pour le cinéma et la télévision, dont « Ice Age 2 » et « Tatort ».</p>
-            <p data-i="da">På turné og til koncerter har hun stået på scenen med Michael Bublé, Josh Groban, Helene Fischer, Roland Kaiser, Alex Christensen og Gregorian; i fjernsynet blandt andet med Andrea Bocelli og Jennifer Lopez. I Hansa Studio Berlin medvirkede hun på produktioner for Roland Kaiser, Udo Jürgens og Hape Kerkeling samt på film- og tv-arbejde som »Ice Age 2« og »Tatort«.</p>
-            <p data-i="es">En giras y conciertos ha compartido escenario con Michael Bublé, Josh Groban, Helene Fischer, Roland Kaiser, Alex Christensen y Gregorian; en televisión, entre otros, con Andrea Bocelli y Jennifer Lopez. En el Hansa Studio Berlin participó en producciones para Roland Kaiser, Udo Jürgens y Hape Kerkeling, así como en trabajos de cine y televisión como Ice Age 2 y Tatort.</p>
-            <p data-i="it">In tournée e in concerto ha condiviso il palco con Michael Bublé, Josh Groban, Helene Fischer, Roland Kaiser, Alex Christensen e Gregorian; in televisione, tra gli altri, con Andrea Bocelli e Jennifer Lopez. Allo Hansa Studio Berlin ha partecipato a produzioni per Roland Kaiser, Udo Jürgens e Hape Kerkeling, e a lavori per il cinema e la televisione tra cui Ice Age 2 e Tatort.</p>
-            <p data-i="nl">Op tournee en in concert deelde ze het podium met Michael Bublé, Josh Groban, Helene Fischer, Roland Kaiser, Alex Christensen en Gregorian; op televisie onder meer met Andrea Bocelli en Jennifer Lopez. In de Hansa Studio Berlin werkte ze mee aan producties voor Roland Kaiser, Udo Jürgens en Hape Kerkeling, en aan film- en televisiewerk zoals Ice Age 2 en Tatort.</p>
-            <p data-i="sv">På turné och i konsert har hon stått på scen med Michael Bublé, Josh Groban, Helene Fischer, Roland Kaiser, Alex Christensen och Gregorian; i televisionen bland annat med Andrea Bocelli och Jennifer Lopez. I Hansa Studio Berlin medverkade hon i produktioner för Roland Kaiser, Udo Jürgens och Hape Kerkeling, liksom i film- och tv-arbeten som Ice Age 2 och Tatort.</p>
-            <p data-i="no">På turné og i konsert har hun delt scene med Michael Bublé, Josh Groban, Helene Fischer, Roland Kaiser, Alex Christensen og Gregorian; på fjernsyn blant annet med Andrea Bocelli og Jennifer Lopez. I Hansa Studio Berlin medvirket hun på produksjoner for Roland Kaiser, Udo Jürgens og Hape Kerkeling, samt film- og TV-arbeid som Ice Age 2 og Tatort.</p>
-            <p data-i="pl">Na trasach i koncertach dzieliła scenę z Michaelem Bublé, Joshem Grobanem, Helene Fischer, Rolandem Kaiserem, Alexem Christensenem i Gregorian; w telewizji m.in. z Andreą Bocellim i Jennifer Lopez. W Hansa Studio Berlin brała udział w produkcjach dla Rolanda Kaisera, Udo Jürgensa i Hape Kerkelinga, a także w pracach filmowych i telewizyjnych, w tym Ice Age 2 i Tatort.</p>
+          <p data-i="de">Auf Tourneen und Konzerten stand sie mit Michael Bublé, Josh Groban, Helene Fischer, Roland Kaiser, Alex Christensen und Gregorian auf der Bühne; im Fernsehen unter anderem mit Andrea Bocelli und Jennifer Lopez. Im Hansa Studio Berlin wirkte sie an Produktionen für u. a. Udo Jürgens und Hape Kerkeling mit, außerdem an Film- und Fernseharbeiten wie „Ice Age 2“ und „Tatort“.</p>
+            <p data-i="en">On tour and in concert she has shared the stage with Michael Bublé, Josh Groban, Helene Fischer, Roland Kaiser, Alex Christensen and Gregorian; on television, among others, with Andrea Bocelli and Jennifer Lopez. At Hansa Studio Berlin she contributed to recordings for, among others, Udo Jürgens and Hape Kerkeling, as well as to film and television work including Ice Age 2 and Tatort.</p>
+            <p data-i="pt">Em turnês e concertos, esteve no palco com Michael Bublé, Josh Groban, Helene Fischer, Roland Kaiser, Alex Christensen e Gregorian; na televisão, entre outros, com Andrea Bocelli e Jennifer Lopez. No Hansa Studio Berlin participou de produções para, entre outros, Udo Jürgens e Hape Kerkeling, além de trabalhos para cinema e televisão como “Ice Age 2” e “Tatort”.</p>
+            <p data-i="fr">En tournée et en concert, elle a partagé la scène avec Michael Bublé, Josh Groban, Helene Fischer, Roland Kaiser, Alex Christensen et Gregorian ; à la télévision, notamment avec Andrea Bocelli et Jennifer Lopez. Au Hansa Studio Berlin, elle a participé à des productions pour, entre autres, Udo Jürgens et Hape Kerkeling, ainsi qu’à des travaux pour le cinéma et la télévision, dont « Ice Age 2 » et « Tatort ».</p>
+            <p data-i="da">På turné og til koncerter har hun stået på scenen med Michael Bublé, Josh Groban, Helene Fischer, Roland Kaiser, Alex Christensen og Gregorian; i fjernsynet blandt andet med Andrea Bocelli og Jennifer Lopez. I Hansa Studio Berlin medvirkede hun på produktioner for blandt andre Udo Jürgens og Hape Kerkeling samt på film- og tv-arbejde som »Ice Age 2« og »Tatort«.</p>
+            <p data-i="es">En giras y conciertos ha compartido escenario con Michael Bublé, Josh Groban, Helene Fischer, Roland Kaiser, Alex Christensen y Gregorian; en televisión, entre otros, con Andrea Bocelli y Jennifer Lopez. En el Hansa Studio Berlin participó en producciones para, entre otros, Udo Jürgens y Hape Kerkeling, así como en trabajos de cine y televisión como Ice Age 2 y Tatort.</p>
+            <p data-i="it">In tournée e in concerto ha condiviso il palco con Michael Bublé, Josh Groban, Helene Fischer, Roland Kaiser, Alex Christensen e Gregorian; in televisione, tra gli altri, con Andrea Bocelli e Jennifer Lopez. Allo Hansa Studio Berlin ha partecipato a produzioni per, tra gli altri, Udo Jürgens e Hape Kerkeling, e a lavori per il cinema e la televisione tra cui Ice Age 2 e Tatort.</p>
+            <p data-i="nl">Op tournee en in concert deelde ze het podium met Michael Bublé, Josh Groban, Helene Fischer, Roland Kaiser, Alex Christensen en Gregorian; op televisie onder meer met Andrea Bocelli en Jennifer Lopez. In de Hansa Studio Berlin werkte ze mee aan producties voor onder anderen Udo Jürgens en Hape Kerkeling, en aan film- en televisiewerk zoals Ice Age 2 en Tatort.</p>
+            <p data-i="sv">På turné och i konsert har hon stått på scen med Michael Bublé, Josh Groban, Helene Fischer, Roland Kaiser, Alex Christensen och Gregorian; i televisionen bland annat med Andrea Bocelli och Jennifer Lopez. I Hansa Studio Berlin medverkade hon i produktioner för bland andra Udo Jürgens och Hape Kerkeling, liksom i film- och tv-arbeten som Ice Age 2 och Tatort.</p>
+            <p data-i="no">På turné og i konsert har hun delt scene med Michael Bublé, Josh Groban, Helene Fischer, Roland Kaiser, Alex Christensen og Gregorian; på fjernsyn blant annet med Andrea Bocelli og Jennifer Lopez. I Hansa Studio Berlin medvirket hun på produksjoner for blant andre Udo Jürgens og Hape Kerkeling, samt film- og TV-arbeid som Ice Age 2 og Tatort.</p>
+            <p data-i="pl">Na trasach i koncertach dzieliła scenę z Michaelem Bublé, Joshem Grobanem, Helene Fischer, Rolandem Kaiserem, Alexem Christensenem i Gregorian; w telewizji m.in. z Andreą Bocellim i Jennifer Lopez. W Hansa Studio Berlin brała udział w produkcjach dla m.in. Udo Jürgensa i Hape Kerkelinga, a także w pracach filmowych i telewizyjnych, w tym Ice Age 2 i Tatort.</p>
           <p data-i="de">2016 entschied sie sich für den eigenen Weg. Unter dem Namen Voice of Violin schreibt, arrangiert und produziert sie ihre Musik selbst. 2023 erschien das Album „Caprice“.</p>
             <p data-i="en">In 2016 she chose a path of her own. Under the name Voice of Violin she writes, arranges and produces her music herself. Her album “Caprice” was released in 2023.</p>
             <p data-i="pt">Em 2016 escolheu o próprio caminho. Sob o nome Voice of Violin, escreve, arranja e produz sua música. O álbum “Caprice” saiu em 2023.</p>
@@ -868,130 +862,31 @@
             <h2 data-i="sv">Tillväxt på hennes kanaler</h2>
             <h2 data-i="no">Vekst på kanalene</h2>
             <h2 data-i="pl">Wzrost na jej kanałach</h2>
-        <p data-i="de" class="lead">Bevor der Saal sich füllt, kennt ein Teil des Publikums ihre Songs bereits – von Spotify, YouTube, Instagram und TikTok. Das Wachstum auf ihren Kanälen ist groß und international. [Top-Länder: …] Katharina bewirbt ihre Konzerte auf den eigenen Kanälen. Internationale Anfragen: <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
-            <p data-i="en" class="lead">Before the hall fills, part of the audience already knows her songs — from Spotify, YouTube, Instagram and TikTok. Growth on her channels is substantial and international. [Top countries: …] Katharina also promotes her concerts on her own channels. International enquiries: <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
-            <p data-i="pt" class="lead">Antes da sala encher, parte do público já conhece as canções — no Spotify, YouTube, Instagram e TikTok. O crescimento nos canais é grande e internacional. [Países principais: …] Katharina também divulga os concertos nos próprios canais. Pedidos internacionais: <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
-            <p data-i="fr" class="lead">Avant que la salle ne se remplisse, une partie du public connaît déjà ses chansons — sur Spotify, YouTube, Instagram et TikTok. La croissance de ses chaînes est importante et internationale. [Pays principaux : …] Katharina fait aussi la promotion de ses concerts sur ses propres canaux. Demandes internationales : <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
-            <p data-i="da" class="lead">Før salen fyldes, kender en del af publikum allerede hendes sange — fra Spotify, YouTube, Instagram og TikTok. Væksten på hendes kanaler er stor og international. [Top-lande: …] Katharina promoverer også sine koncerter på egne kanaler. Internationale henvendelser: <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
-            <p data-i="es" class="lead">Antes de que se llene la sala, una parte del público ya conoce sus canciones — en Spotify, YouTube, Instagram y TikTok. El crecimiento en sus canales es grande e internacional. [Países principales: …] Katharina promociona sus conciertos en sus propios canales. Consultas internacionales: <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
-            <p data-i="it" class="lead">Prima che la sala si riempia, una parte del pubblico conosce già le sue canzoni — su Spotify, YouTube, Instagram e TikTok. La crescita sui suoi canali è grande e internazionale. [Paesi principali: …] Katharina promuove i suoi concerti sui propri canali. Richieste internazionali: <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
-            <p data-i="nl" class="lead">Nog voordat de zaal volloopt, kent een deel van het publiek haar songs al — via Spotify, YouTube, Instagram en TikTok. De groei op haar kanalen is groot en internationaal. [Top-landen: …] Katharina promoot haar concerten op de eigen kanalen. Internationale aanvragen: <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
-            <p data-i="sv" class="lead">Innan salen fylls känner en del av publiken redan till hennes sånger — från Spotify, YouTube, Instagram och TikTok. Tillväxten på hennes kanaler är stor och internationell. [Toppländer: …] Katharina marknadsför sina konserter på de egna kanalerna. Internationella förfrågningar: <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
-            <p data-i="no" class="lead">Før salen fylles, kjenner en del av publikum allerede sangene hennes — fra Spotify, YouTube, Instagram og TikTok. Veksten på kanalene er stor og internasjonal. [Toppland: …] Katharina promoterer konsertene sine på egne kanaler. Internasjonale forespørsler: <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
-            <p data-i="pl" class="lead">Zanim sala się zapełni, część publiczności zna już jej piosenki — ze Spotify, YouTube, Instagrama i TikToka. Wzrost na jej kanałach jest duży i międzynarodowy. [Główne kraje: …] Katharina promuje swoje koncerty we własnych kanałach. Zapytania międzynarodowe: <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
+        <p data-i="de" class="lead">Bevor der Saal sich füllt, kennt ein Teil des Publikums ihre Songs bereits – von Spotify, YouTube, Instagram und TikTok. Das Wachstum auf ihren Kanälen ist groß und international. Katharina bewirbt ihre Konzerte auf den eigenen Kanälen. Internationale Anfragen: <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
+            <p data-i="en" class="lead">Before the hall fills, part of the audience already knows her songs — from Spotify, YouTube, Instagram and TikTok. Growth on her channels is substantial and international. Katharina also promotes her concerts on her own channels. International enquiries: <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
+            <p data-i="pt" class="lead">Antes da sala encher, parte do público já conhece as canções — no Spotify, YouTube, Instagram e TikTok. O crescimento nos canais é grande e internacional. Katharina também divulga os concertos nos próprios canais. Pedidos internacionais: <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
+            <p data-i="fr" class="lead">Avant que la salle ne se remplisse, une partie du public connaît déjà ses chansons — sur Spotify, YouTube, Instagram et TikTok. La croissance de ses chaînes est importante et internationale. Katharina fait aussi la promotion de ses concerts sur ses propres canaux. Demandes internationales : <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
+            <p data-i="da" class="lead">Før salen fyldes, kender en del af publikum allerede hendes sange — fra Spotify, YouTube, Instagram og TikTok. Væksten på hendes kanaler er stor og international. Katharina promoverer også sine koncerter på egne kanaler. Internationale henvendelser: <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
+            <p data-i="es" class="lead">Antes de que se llene la sala, una parte del público ya conoce sus canciones — en Spotify, YouTube, Instagram y TikTok. El crecimiento en sus canales es grande e internacional. Katharina promociona sus conciertos en sus propios canales. Consultas internacionales: <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
+            <p data-i="it" class="lead">Prima che la sala si riempia, una parte del pubblico conosce già le sue canzoni — su Spotify, YouTube, Instagram e TikTok. La crescita sui suoi canali è grande e internazionale. Katharina promuove i suoi concerti sui propri canali. Richieste internazionali: <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
+            <p data-i="nl" class="lead">Nog voordat de zaal volloopt, kent een deel van het publiek haar songs al — via Spotify, YouTube, Instagram en TikTok. De groei op haar kanalen is groot en internationaal. Katharina promoot haar concerten op de eigen kanalen. Internationale aanvragen: <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
+            <p data-i="sv" class="lead">Innan salen fylls känner en del av publiken redan till hennes sånger — från Spotify, YouTube, Instagram och TikTok. Tillväxten på hennes kanaler är stor och internationell. Katharina marknadsför sina konserter på de egna kanalerna. Internationella förfrågningar: <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
+            <p data-i="no" class="lead">Før salen fylles, kjenner en del av publikum allerede sangene hennes — fra Spotify, YouTube, Instagram og TikTok. Veksten på kanalene er stor og internasjonal. Katharina promoterer konsertene sine på egne kanaler. Internasjonale forespørsler: <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
+            <p data-i="pl" class="lead">Zanim sala się zapełni, część publiczności zna już jej piosenki — ze Spotify, YouTube, Instagrama i TikToka. Wzrost na jej kanałach jest duży i międzynarodowy. Katharina promuje swoje koncerty we własnych kanałach. Zapytania międzynarodowe: <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
         <div class="channels">
           <a class="channel" href="https://www.youtube.com/@katharinagarrard" target="_blank" rel="noopener noreferrer">
             <span class="net">YouTube</span>
-            <strong>9.200</strong>
-            <p data-i="de">Abonnenten · 422.305 Aufrufe · 49 Videos. „Queen of the Night“: 148.016 Aufrufe. „Caprice – Paganini Remix“: 71.271 Aufrufe.</p>
-            <p data-i="en">subscribers · 422,305 views · 49 videos. “Queen of the Night”: 148,016 views. “Caprice – Paganini Remix”: 71,271 views.</p>
-            <p data-i="pt">inscritos · 422.305 visualizações · 49 vídeos. “Queen of the Night”: 148.016 visualizações. “Caprice – Paganini Remix”: 71.271 visualizações.</p>
-            <p data-i="fr">abonnés · 422&nbsp;305 vues · 49 vidéos. « Queen of the Night » : 148&nbsp;016 vues. « Caprice – Paganini Remix » : 71&nbsp;271 vues.</p>
-            <p data-i="da">abonnenter · 422.305 visninger · 49 videoer. »Queen of the Night«: 148.016 visninger. »Caprice – Paganini Remix«: 71.271 visninger.</p>
-            <p data-i="es">suscriptores · 422.305 visualizaciones · 49 vídeos. “Queen of the Night”: 148.016 visualizaciones. “Caprice – Paganini Remix”: 71.271 visualizaciones.</p>
-            <p data-i="it">iscritti · 422.305 visualizzazioni · 49 video. “Queen of the Night”: 148.016 visualizzazioni. “Caprice – Paganini Remix”: 71.271 visualizzazioni.</p>
-            <p data-i="nl">abonnees · 422.305 weergaven · 49 video’s. “Queen of the Night”: 148.016 weergaven. “Caprice – Paganini Remix”: 71.271 weergaven.</p>
-            <p data-i="sv">prenumeranter · 422&nbsp;305 visningar · 49 videor. “Queen of the Night”: 148&nbsp;016 visningar. “Caprice – Paganini Remix”: 71&nbsp;271 visningar.</p>
-            <p data-i="no">abonnenter · 422&nbsp;305 visninger · 49 videoer. «Queen of the Night»: 148&nbsp;016 visninger. «Caprice – Paganini Remix»: 71&nbsp;271 visninger.</p>
-            <p data-i="pl">subskrybentów · 422&nbsp;305 wyświetleń · 49 filmów. „Queen of the Night”: 148&nbsp;016 wyświetleń. „Caprice – Paganini Remix”: 71&nbsp;271 wyświetleń.</p>
             <span class="handle">@katharinagarrard</span>
           </a>
           <a class="channel" href="https://open.spotify.com/artist/5ESKlJG2qcECKT3XkzJ5mm" target="_blank" rel="noopener noreferrer">
             <span class="net">Spotify</span>
-            <strong>9.254</strong>
-            <p data-i="de">monatliche Hörerinnen und Hörer. Meistgespielt: „Queen of the Night“ (48.100), „Forever Yours“ (26.985), „Caprice Extended“ (13.427).</p>
-            <p data-i="en">monthly listeners. Most played: “Queen of the Night” (48,100), “Forever Yours” (26,985), “Caprice Extended” (13,427).</p>
-            <p data-i="pt">ouvintes mensais. Mais ouvidas: “Queen of the Night” (48.100), “Forever Yours” (26.985), “Caprice Extended” (13.427).</p>
-            <p data-i="fr">auditeurs et auditrices mensuels. Les plus écoutés : « Queen of the Night » (48&nbsp;100), « Forever Yours » (26&nbsp;985), « Caprice Extended » (13&nbsp;427).</p>
-            <p data-i="da">månedlige lyttere. Mest spillet: »Queen of the Night« (48.100), »Forever Yours« (26.985), »Caprice Extended« (13.427).</p>
-            <p data-i="es">oyentes mensuales. Las más escuchadas: “Queen of the Night” (48.100), “Forever Yours” (26.985), “Caprice Extended” (13.427).</p>
-            <p data-i="it">ascoltatori mensili. Le più ascoltate: “Queen of the Night” (48.100), “Forever Yours” (26.985), “Caprice Extended” (13.427).</p>
-            <p data-i="nl">maandelijkse luisteraars. Meest beluisterd: “Queen of the Night” (48.100), “Forever Yours” (26.985), “Caprice Extended” (13.427).</p>
-            <p data-i="sv">månatliga lyssnare. Mest spelade: “Queen of the Night” (48&nbsp;100), “Forever Yours” (26&nbsp;985), “Caprice Extended” (13&nbsp;427).</p>
-            <p data-i="no">månedlige lyttere. Mest spilt: «Queen of the Night» (48&nbsp;100), «Forever Yours» (26&nbsp;985), «Caprice Extended» (13&nbsp;427).</p>
-            <p data-i="pl">miesięcznych słuchaczy. Najczęściej odtwarzane: „Queen of the Night” (48&nbsp;100), „Forever Yours” (26&nbsp;985), „Caprice Extended” (13&nbsp;427).</p>
             <span class="handle">open.spotify.com</span>
-          </a>
-          <a class="channel" href="https://www.tiktok.com/@katharina.garrard" target="_blank" rel="noopener noreferrer">
-            <span class="net">TikTok</span>
-            <strong>2.346</strong>
-            <p data-i="de">Follower · 13.600 Likes · 232 Videos.</p>
-            <p data-i="en">followers · 13,600 likes · 232 videos.</p>
-            <p data-i="pt">seguidores · 13.600 curtidas · 232 vídeos.</p>
-            <p data-i="fr">abonnés · 13&nbsp;600 likes · 232 vidéos.</p>
-            <p data-i="da">følgere · 13.600 likes · 232 videoer.</p>
-            <p data-i="es">seguidores · 13.600 Me gusta · 232 vídeos.</p>
-            <p data-i="it">follower · 13.600 like · 232 video.</p>
-            <p data-i="nl">volgers · 13.600 likes · 232 video’s.</p>
-            <p data-i="sv">följare · 13&nbsp;600 likes · 232 videor.</p>
-            <p data-i="no">følgere · 13&nbsp;600 likes · 232 videoer.</p>
-            <p data-i="pl">obserwujących · 13&nbsp;600 polubień · 232 filmów.</p>
-            <span class="handle">@katharina.garrard</span>
           </a>
           <a class="channel" href="https://www.instagram.com/katharina.garrard/" target="_blank" rel="noopener noreferrer">
             <span class="net">Instagram</span>
-            <strong data-i="de">15K Followerinnen</strong>
-            <strong data-i="en">15K followers</strong>
-            <strong data-i="pt">15K seguidores</strong>
-            <strong data-i="fr">15K abonnés</strong>
-            <strong data-i="da">15K følgere</strong>
-            <strong data-i="es">15K seguidores</strong>
-            <strong data-i="it">15K follower</strong>
-            <strong data-i="nl">15K volgers</strong>
-            <strong data-i="sv">15K följare</strong>
-            <strong data-i="no">15K følgere</strong>
-            <strong data-i="pl">15K obserwujących</strong>
-            <p data-i="de">329 Beiträge.</p>
-            <p data-i="en">329 posts.</p>
-            <p data-i="pt">329 publicações.</p>
-            <p data-i="fr">329 publications.</p>
-            <p data-i="da">329 opslag.</p>
-            <p data-i="es">329 publicaciones.</p>
-            <p data-i="it">329 post.</p>
-            <p data-i="nl">329 berichten.</p>
-            <p data-i="sv">329 inlägg.</p>
-            <p data-i="no">329 innlegg.</p>
-            <p data-i="pl">329 postów.</p>
             <span class="handle">@katharina.garrard</span>
           </a>
-          <a class="channel" href="https://www.facebook.com/voiceofviolin.de" target="_blank" rel="noopener noreferrer">
-            <span class="net">Facebook</span>
-            <strong data-i="de">1.779 Abonnenten</strong>
-            <strong data-i="en">1,779 followers</strong>
-            <strong data-i="pt">1.779 seguidores</strong>
-            <strong data-i="fr">1&nbsp;779 abonnés</strong>
-            <strong data-i="da">1.779 følgere</strong>
-            <strong data-i="es">1.779 seguidores</strong>
-            <strong data-i="it">1.779 follower</strong>
-            <strong data-i="nl">1.779 volgers</strong>
-            <strong data-i="sv">1&nbsp;779 följare</strong>
-            <strong data-i="no">1&nbsp;779 følgere</strong>
-            <strong data-i="pl">1&nbsp;779 obserwujących</strong>
-            <p data-i="de">Seite: voiceofviolin.de.</p>
-            <p data-i="en">Page: voiceofviolin.de.</p>
-            <p data-i="pt">Página: voiceofviolin.de.</p>
-            <p data-i="fr">Page : voiceofviolin.de.</p>
-            <p data-i="da">Side: voiceofviolin.de.</p>
-            <p data-i="es">Página: voiceofviolin.de.</p>
-            <p data-i="it">Pagina: voiceofviolin.de.</p>
-            <p data-i="nl">Pagina: voiceofviolin.de.</p>
-            <p data-i="sv">Sida: voiceofviolin.de.</p>
-            <p data-i="no">Side: voiceofviolin.de.</p>
-            <p data-i="pl">Strona: voiceofviolin.de.</p>
-            <span class="handle">facebook.com/voiceofviolin.de</span>
-          </a>
         </div>
-        <p data-i="de" class="note">Stand der verifizierten Zahlen: 3. Dezember 2026, Europe/Berlin. Quellen: YouTube-Kanal und Infoseite, einzelne Videoseiten, Spotify-Artistpage, TikTok-Profil, Instagram-Profil und Facebook-Seite. Die Angabe zu den Top-Ländern bleibt ein Platzhalter: auf der öffentlichen Spotify-Seite war am selben Tag keine aktuelle „Where people listen“-Liste prüfbar.</p>
-            <p data-i="en" class="note">Verified figures as of 3 December 2026, Europe/Berlin. Sources: YouTube channel and about page, individual video pages, Spotify artist page, TikTok profile, Instagram profile and Facebook page. The top-countries line remains a placeholder: on the public Spotify artist page, a current “Where people listen” list could not be verified that day.</p>
-            <p data-i="pt" class="note">Números verificados em 3 de dezembro de 2026, Europe/Berlin. Fontes: canal e página de informações do YouTube, páginas de vídeos, página da artista no Spotify, perfil do TikTok, perfil do Instagram e página do Facebook. A linha dos países principais continua sendo um espaço reservado: na página pública do Spotify, no mesmo dia, não foi possível verificar uma lista atual de “Where people listen”.</p>
-            <p data-i="fr" class="note">Chiffres vérifiés au 3 décembre 2026, Europe/Berlin. Sources : chaîne et page d’information YouTube, pages de vidéos, page d’artiste Spotify, profil TikTok, profil Instagram et page Facebook. La mention des pays principaux reste un espace réservé : le jour même, aucune liste actuelle « Where people listen » n’était vérifiable sur la page Spotify publique.</p>
-            <p data-i="da" class="note">Verificerede tal pr. 3. december 2026, Europe/Berlin. Kilder: YouTube-kanal og infosiden, enkelte videosider, Spotify-artistside, TikTok-profil, Instagram-profil og Facebook-side. Linjen om top-lande er fortsat en pladsholder: på den offentlige Spotify-side kunne en aktuel »Where people listen«-liste ikke verificeres samme dag.</p>
-            <p data-i="es" class="note">Cifras verificadas el 3 de diciembre de 2026, Europe/Berlin. Fuentes: canal y página de información de YouTube, páginas de vídeos, página de artista de Spotify, perfil de TikTok, perfil de Instagram y página de Facebook. La línea de los países principales sigue siendo un marcador de posición: en la página pública de Spotify no se pudo verificar ese mismo día una lista actual de “Where people listen”.</p>
-            <p data-i="it" class="note">Cifre verificate al 3 dicembre 2026, Europe/Berlin. Fonti: canale e pagina informativa YouTube, pagine dei video, pagina artista Spotify, profilo TikTok, profilo Instagram e pagina Facebook. La riga sui paesi principali resta un segnaposto: nella pagina pubblica di Spotify, lo stesso giorno, non è stato possibile verificare un elenco attuale di “Where people listen”.</p>
-            <p data-i="nl" class="note">Geverifieerde cijfers per 3 december 2026, Europe/Berlin. Bronnen: YouTube-kanaal en infopagina, afzonderlijke videopagina’s, Spotify-artiestenpagina, TikTok-profiel, Instagram-profiel en Facebook-pagina. De regel over de top-landen blijft een plaatshouder: op de openbare Spotify-pagina was die dag geen actuele “Where people listen”-lijst te verifiëren.</p>
-            <p data-i="sv" class="note">Verifierade siffror den 3 december 2026, Europe/Berlin. Källor: YouTube-kanal och infosida, enskilda videosidor, Spotify-artistsida, TikTok-profil, Instagram-profil och Facebooksida. Raden om toppländer är fortfarande en platshållare: på den offentliga Spotify-sidan kunde en aktuell “Where people listen”-lista inte verifieras samma dag.</p>
-            <p data-i="no" class="note">Verifiserte tall pr. 3. desember 2026, Europe/Berlin. Kilder: YouTube-kanal og infosiden, enkelte videosider, Spotify-artistside, TikTok-profil, Instagram-profil og Facebook-side. Linjen om toppland er fortsatt en plassholder: på den offentlige Spotify-siden kunne en aktuell «Where people listen»-liste ikke verifiseres samme dag.</p>
-            <p data-i="pl" class="note">Zweryfikowane dane z 3 grudnia 2026, Europe/Berlin. Źródła: kanał i strona informacyjna YouTube, strony poszczególnych filmów, strona artystki na Spotify, profil TikTok, profil Instagram i strona na Facebooku. Wiersz o głównych krajach pozostaje miejscem zarezerwowanym: na publicznej stronie Spotify tego samego dnia nie udało się zweryfikować aktualnej listy „Where people listen”.</p>
       </div>
     </section>
     <section id="videos">
@@ -1056,11 +951,11 @@
           </a>
           <a href="https://www.youtube.com/watch?v=MhCkDYFfKEk" target="_blank" rel="noopener noreferrer">
             <img src="assets/yt-MhCkDYFfKEk.jpg" width="1280" height="720" alt="Queen of the Night, Music Video">
-            <p>Queen of the Night · 148.016 <span data-i="de">Aufrufe</span><span data-i="en">views</span><span data-i="pt">visualizações</span><span data-i="fr">vues</span><span data-i="da">visninger</span><span data-i="es">visualizaciones</span><span data-i="it">visualizzazioni</span><span data-i="nl">weergaven</span><span data-i="sv">visningar</span><span data-i="no">visninger</span><span data-i="pl">wyświetlenia</span></p>
+            <p>Queen of the Night</p>
           </a>
           <a href="https://www.youtube.com/watch?v=QIu3jHdwda4" target="_blank" rel="noopener noreferrer">
             <img src="assets/yt-QIu3jHdwda4-hq.jpg" width="480" height="360" alt="Caprice, Paganini Remix">
-            <p>Caprice – Paganini Remix · 71.271 <span data-i="de">Aufrufe</span><span data-i="en">views</span><span data-i="pt">visualizações</span><span data-i="fr">vues</span><span data-i="da">visninger</span><span data-i="es">visualizaciones</span><span data-i="it">visualizzazioni</span><span data-i="nl">weergaven</span><span data-i="sv">visningar</span><span data-i="no">visninger</span><span data-i="pl">wyświetlenia</span></p>
+            <p>Caprice – Paganini Remix</p>
           </a>
           <a href="https://www.youtube.com/watch?v=SZQoA-dOZ3I" target="_blank" rel="noopener noreferrer">
             <img src="assets/yt-SZQoA-dOZ3I.jpg" width="1280" height="720" alt="O Fortuna Remix, Violin on Fire">
@@ -1211,7 +1106,7 @@
             <h3 data-i="no">C · Utendørs, byfester, festivaler</h3>
             <h3 data-i="pl">C · Plener, święta miasta, festiwale</h3>
             <p data-i="de">Als Main Act oder eigenes Programm, inklusive Licht- und Lasershow – wie bei der Potsdamer Schlössernacht oder dem Schwetzinger Lichterfest.</p>
-            <p data-i="en">As a main act or a self-contained programme, including light and laser show — as at Potsdamer Schlössernacht or the Schwetzingen Festival of Lights.</p>
+            <p data-i="en">As a main act or a self-contained programme, including light and laser show — as at Potsdamer Schlössernacht or the Schwetzinger Lichterfest.</p>
             <p data-i="pt">Como atração principal ou programa próprio, incluindo show de luz e laser — como na Potsdamer Schlössernacht ou no Schwetzinger Lichterfest.</p>
             <p data-i="fr">En tête d’affiche ou avec un programme autonome, y compris un show lumière et laser — comme à la Potsdamer Schlössernacht ou au Schwetzinger Lichterfest.</p>
             <p data-i="da">Som main act eller med et selvstændigt program, inklusive lys- og lasershow — som ved Potsdamer Schlössernacht eller Schwetzinger Lichterfest.</p>
@@ -1330,7 +1225,7 @@
             <h3 data-i="no">Scene og utendørs</h3>
             <h3 data-i="pl">Scena i plener</h3>
             <p data-i="de">ZDF-Silvestergala am Brandenburger Tor (rund 100.000 Menschen plus TV, Solo-Violinistin mit Alex Christensen), Potsdamer Schlössernacht, Schwetzinger Lichterfest, Britzer Gartennacht, Festival of Lights Berlin, Botanische Nacht Berlin.</p>
-            <p data-i="en">ZDF New Year’s Eve gala at the Brandenburg Gate (around 100,000 people plus television, solo violinist with Alex Christensen), Potsdamer Schlössernacht, Schwetzingen Festival of Lights, Britzer Gartennacht, Festival of Lights Berlin, Botanische Nacht Berlin.</p>
+            <p data-i="en">ZDF New Year’s Eve gala at the Brandenburg Gate (around 100,000 people plus television, solo violinist with Alex Christensen), Potsdamer Schlössernacht, Schwetzinger Lichterfest, Britzer Gartennacht, Festival of Lights Berlin, Botanische Nacht Berlin.</p>
             <p data-i="pt">Gala de Ano-Novo da ZDF no Portão de Brandemburgo (cerca de 100.000 pessoas mais televisão, violinista solo com Alex Christensen), Potsdamer Schlössernacht, Schwetzinger Lichterfest, Britzer Gartennacht, Festival of Lights Berlin, Botanische Nacht Berlin.</p>
             <p data-i="fr">Gala du Nouvel An ZDF à la porte de Brandebourg (environ 100&nbsp;000 personnes plus la télévision, violoniste solo avec Alex Christensen), Potsdamer Schlössernacht, Schwetzinger Lichterfest, Britzer Gartennacht, Festival of Lights Berlin, Botanische Nacht Berlin.</p>
             <p data-i="da">ZDF’s nytårsgala ved Brandenburger Tor (omkring 100.000 mennesker plus tv, soloviolinist med Alex Christensen), Potsdamer Schlössernacht, Schwetzinger Lichterfest, Britzer Gartennacht, Festival of Lights Berlin, Botanische Nacht Berlin.</p>
@@ -1353,7 +1248,7 @@
             <h3 data-i="sv">Turnéer och konserter</h3>
             <h3 data-i="no">Turneer og konserter</h3>
             <h3 data-i="pl">Trasy i koncerty</h3>
-            <p>Michael Bublé, Josh Groban, Roland Kaiser, Helene Fischer, Alex Christensen, Gregorian.</p>
+            <p>Michael Bublé, Josh Groban, Helene Fischer, Alex Christensen, Gregorian.</p>
           </article>
           <article>
             <h3 data-i="de">Fernsehen</h3>
@@ -1391,17 +1286,17 @@
             <h3 data-i="sv">Studio och film</h3>
             <h3 data-i="no">Studio og film</h3>
             <h3 data-i="pl">Studio i film</h3>
-            <p data-i="de">Hansa Studio Berlin: Roland Kaiser, Udo Jürgens, Hape Kerkeling. Film und TV: „Ice Age 2“, „Tatort“.</p>
-            <p data-i="en">Hansa Studio Berlin: Roland Kaiser, Udo Jürgens, Hape Kerkeling. Film and TV: Ice Age 2, Tatort.</p>
-            <p data-i="pt">Hansa Studio Berlin: Roland Kaiser, Udo Jürgens, Hape Kerkeling. Cinema e TV: “Ice Age 2”, “Tatort”.</p>
-            <p data-i="fr">Hansa Studio Berlin : Roland Kaiser, Udo Jürgens, Hape Kerkeling. Cinéma et TV : « Ice Age 2 », « Tatort ».</p>
-            <p data-i="da">Hansa Studio Berlin: Roland Kaiser, Udo Jürgens, Hape Kerkeling. Film og tv: »Ice Age 2«, »Tatort«.</p>
-            <p data-i="es">Hansa Studio Berlin: Roland Kaiser, Udo Jürgens, Hape Kerkeling. Cine y TV: Ice Age 2, Tatort.</p>
-            <p data-i="it">Hansa Studio Berlin: Roland Kaiser, Udo Jürgens, Hape Kerkeling. Cinema e TV: Ice Age 2, Tatort.</p>
-            <p data-i="nl">Hansa Studio Berlin: Roland Kaiser, Udo Jürgens, Hape Kerkeling. Film en tv: Ice Age 2, Tatort.</p>
-            <p data-i="sv">Hansa Studio Berlin: Roland Kaiser, Udo Jürgens, Hape Kerkeling. Film och tv: Ice Age 2, Tatort.</p>
-            <p data-i="no">Hansa Studio Berlin: Roland Kaiser, Udo Jürgens, Hape Kerkeling. Film og TV: Ice Age 2, Tatort.</p>
-            <p data-i="pl">Hansa Studio Berlin: Roland Kaiser, Udo Jürgens, Hape Kerkeling. Film i telewizja: Ice Age 2, Tatort.</p>
+            <p data-i="de">Hansa Studio Berlin: u. a. Udo Jürgens und Hape Kerkeling. Film und TV: „Ice Age 2“, „Tatort“.</p>
+            <p data-i="en">Hansa Studio Berlin: including Udo Jürgens and Hape Kerkeling. Film and TV: Ice Age 2, Tatort.</p>
+            <p data-i="pt">Hansa Studio Berlin: entre outros Udo Jürgens e Hape Kerkeling. Cinema e TV: “Ice Age 2”, “Tatort”.</p>
+            <p data-i="fr">Hansa Studio Berlin : notamment Udo Jürgens et Hape Kerkeling. Cinéma et TV : « Ice Age 2 », « Tatort ».</p>
+            <p data-i="da">Hansa Studio Berlin: bl.a. Udo Jürgens og Hape Kerkeling. Film og tv: »Ice Age 2«, »Tatort«.</p>
+            <p data-i="es">Hansa Studio Berlin: entre otros Udo Jürgens y Hape Kerkeling. Cine y TV: Ice Age 2, Tatort.</p>
+            <p data-i="it">Hansa Studio Berlin: tra gli altri Udo Jürgens e Hape Kerkeling. Cinema e TV: Ice Age 2, Tatort.</p>
+            <p data-i="nl">Hansa Studio Berlin: onder meer Udo Jürgens en Hape Kerkeling. Film en tv: Ice Age 2, Tatort.</p>
+            <p data-i="sv">Hansa Studio Berlin: bland annat Udo Jürgens och Hape Kerkeling. Film och tv: Ice Age 2, Tatort.</p>
+            <p data-i="no">Hansa Studio Berlin: blant annet Udo Jürgens og Hape Kerkeling. Film og TV: Ice Age 2, Tatort.</p>
+            <p data-i="pl">Hansa Studio Berlin: m.in. Udo Jürgens i Hape Kerkeling. Film i telewizja: Ice Age 2, Tatort.</p>
           </article>
           <article>
             <h3>2026</h3>
@@ -1618,8 +1513,8 @@
             <h2 data-i="no">Pressemappe</h2>
             <h2 data-i="pl">Materiały prasowe</h2>
         <div class="press-kit-actions">
-          <a class="btn" href="presskit/Katharina-Garrard-Press-Kit-EN.pdf" download="Katharina-Garrard-Press-Kit-EN.pdf"><span data-i="de">Press Kit herunterladen (EN)</span><span data-i="en">Download press kit (EN)</span><span data-i="pt">Baixar press kit (EN)</span><span data-i="fr">Télécharger le press kit (EN)</span><span data-i="da">Download press kit (EN)</span><span data-i="es">Descargar press kit (EN)</span><span data-i="it">Scarica il press kit (EN)</span><span data-i="nl">Press kit downloaden (EN)</span><span data-i="sv">Ladda ner presskit (EN)</span><span data-i="no">Last ned presskit (EN)</span><span data-i="pl">Pobierz press kit (EN)</span></a>
-          <a class="btn" href="presskit/Katharina-Garrard-Pressemappe-DE.pdf" download="Katharina-Garrard-Pressemappe-DE.pdf"><span data-i="de">Pressemappe herunterladen (DE)</span><span data-i="en">Download press kit (DE)</span><span data-i="pt">Baixar press kit (DE)</span><span data-i="fr">Télécharger le press kit (DE)</span><span data-i="da">Download pressemappe (DE)</span><span data-i="es">Descargar press kit (DE)</span><span data-i="it">Scarica il press kit (DE)</span><span data-i="nl">Press kit downloaden (DE)</span><span data-i="sv">Ladda ner presskit (DE)</span><span data-i="no">Last ned presskit (DE)</span><span data-i="pl">Pobierz press kit (DE)</span></a>
+          <a class="btn" href="presskit/Katharina-Garrard-Press-Kit-EN.pdf" download="Katharina-Garrard-Press-Kit-EN.pdf"><span data-i="de">Press Kit herunterladen (EN)</span><span data-i="en">Download press kit (EN)</span><span data-i="pt">Baixar press kit (EN)</span><span data-i="fr">Télécharger le press kit (EN)</span><span data-i="da">Hent pressemappe (engelsk)</span><span data-i="es">Descargar press kit (EN)</span><span data-i="it">Scarica il press kit (EN)</span><span data-i="nl">Press kit downloaden (EN)</span><span data-i="sv">Ladda ner presskit (EN)</span><span data-i="no">Last ned presskit (EN)</span><span data-i="pl">Pobierz press kit (EN)</span></a>
+          <a class="btn" href="presskit/Katharina-Garrard-Pressemappe-DE.pdf" download="Katharina-Garrard-Pressemappe-DE.pdf"><span data-i="de">Pressemappe herunterladen (DE)</span><span data-i="en">Download press kit (DE)</span><span data-i="pt">Baixar press kit (DE)</span><span data-i="fr">Télécharger le press kit (DE)</span><span data-i="da">Hent pressemappe (tysk)</span><span data-i="es">Descargar press kit (DE)</span><span data-i="it">Scarica il press kit (DE)</span><span data-i="nl">Press kit downloaden (DE)</span><span data-i="sv">Ladda ner presskit (DE)</span><span data-i="no">Last ned presskit (DE)</span><span data-i="pl">Pobierz press kit (DE)</span></a>
         </div>
       </div>
     </section>
@@ -1648,11 +1543,11 @@
       </div>
       <div class="socials">
         <a href="https://www.katharinagarrard.com" target="_blank" rel="noopener noreferrer">Website</a>
-        <a href="https://www.instagram.com/katharina.garrard/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="https://www.youtube.com/@katharinagarrard" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a href="https://open.spotify.com/artist/5ESKlJG2qcECKT3XkzJ5mm" target="_blank" rel="noopener noreferrer">Spotify</a>
-        <a href="https://www.tiktok.com/@katharina.garrard" target="_blank" rel="noopener noreferrer">TikTok</a>
-        <a href="https://www.facebook.com/voiceofviolin.de" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.instagram.com/katharina.garrard/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="soc-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span>Instagram</span></a>
+        <a href="https://www.youtube.com/@katharinagarrard" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg class="soc-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>YouTube</span></a>
+        <a href="https://open.spotify.com/artist/5ESKlJG2qcECKT3XkzJ5mm" target="_blank" rel="noopener noreferrer" aria-label="Spotify"><svg class="soc-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg><span>Spotify</span></a>
+        <a href="https://www.tiktok.com/@katharina.garrard" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg class="soc-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span>TikTok</span></a>
+        <a href="https://www.facebook.com/voiceofviolin.de" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="soc-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>Facebook</span></a>
         <a href="https://www.katharinagarrard.com/impressum/" target="_blank" rel="noopener noreferrer">Impressum</a>
       </div>
     </div>
