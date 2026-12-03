@@ -228,7 +228,7 @@
       list-style: none;
       min-width: 11.5rem;
       max-width: min(16rem, calc(100vw - 24px));
-      max-height: min(70vh, 24rem);
+      max-height: min(70vh, 32rem);
       overflow-y: auto;
       background: #161311;
       border: 1px solid var(--line);
@@ -247,6 +247,7 @@
     }
     .lang-menu button span { color: var(--muted); font-weight: 400; letter-spacing: 0; }
     .lang-menu button:hover { background: rgba(201,163,106,.12); color: var(--gold-2); }
+    .lang-menu button[aria-selected="true"] span { color: #1a140e; }
     @media (max-width: 420px) {
       .lang-menu {
         right: 0;
