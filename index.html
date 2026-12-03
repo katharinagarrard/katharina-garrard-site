@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0c0b">
+  <title>Katharina Garrard · Voice of Violin | Booking</title>
+  <meta name="description" content="Konzerte, Shows und Booking von Katharina Garrard. „Eine Stimme – viele Saiten“: Violine, Gesang und Klavier. Booking über O-Felix.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Katharina Garrard · Voice of Violin | Booking">
+  <meta property="og:description" content="Konzerte, Shows und Booking von Katharina Garrard. „Eine Stimme – viele Saiten“: Violine, Gesang und Klavier. Booking über O-Felix.">
+  <meta property="og:image" content="assets/og-katharina.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%230e0c0b' width='32' height='32'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia' font-size='18' fill='%23c9a36a'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicGroup",
+    "name": "Katharina Garrard",
+    "alternateName": "Voice of Violin",
+    "url": "https://www.katharinagarrard.com",
+    "genre": ["Classical crossover", "Violin", "Pop"],
+    "founder": {"@type": "Person", "name": "Katharina Garrard", "jobTitle": "Crossover violinist, singer, pianist and composer", "homeLocation": "Berlin"},
+    "sameAs": [
+      "https://www.youtube.com/@katharinagarrard",
+      "https://open.spotify.com/artist/5ESKlJG2qcECKT3XkzJ5mm",
+      "https://www.instagram.com/katharina.garrard/",
+      "https://www.tiktok.com/@katharina.garrard",
+      "https://www.facebook.com/voiceofviolin.de"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0e0c0b;
+      --bg-2: #161311;
+      --bg-3: #1e1915;
+      --cream: #f3eadc;
+      --muted: #b7a798;
+      --gold: #c9a36a;
+      --gold-2: #e8d0a0;
+      --line: rgba(201, 163, 106, .28);
+      --danger-soft: #d8c4a0;
+      --shadow: 0 30px 80px rgba(0,0,0,.45);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--cream);
+      font: 400 1.05rem/1.65 Outfit, Geist, system-ui, sans-serif;
+      letter-spacing: .01em;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--gold-2); text-underline-offset: .18em; }
+    a:hover { color: var(--cream); }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    h1, h2, h3, .serif { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; letter-spacing: -.03em; line-height: 1.05; margin: 0; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+    .eyebrow {
+      font-family: Outfit, system-ui, sans-serif;
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 14px;
+    }
+    h2 { font-size: clamp(2.15rem, 5vw, 3.6rem); margin-bottom: .4em; }
+    h3 { font-size: clamp(1.35rem, 2.4vw, 1.7rem); }
+    p { color: var(--muted); margin: 0 0 1em; }
+    .lead { font-size: 1.12rem; max-width: 42rem; }
+
+    /* lang */
+    html[lang="de"] [data-i="en"],
+    html[lang="en"] [data-i="de"] { display: none !important; }
+
+    /* nav */
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(14,12,11,.86);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; min-height: 72px;
+    }
+    .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem; color: var(--cream); text-decoration: none;
+      letter-spacing: -.02em; white-space: nowrap;
+    }
+    .brand span { color: var(--gold); font-style: italic; font-size: .95rem; margin-left: .35rem; }
+    .nav-links { display: flex; align-items: center; gap: 4px 18px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--cream); text-decoration: none; font-size: .86rem;
+      padding: 8px 0; opacity: .86;
+    }
+    .nav-links a:hover { color: var(--gold-2); opacity: 1; }
+    .nav-tools { display: flex; align-items: center; gap: 10px; }
+    .lang {
+      display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden;
+    }
+    .lang button {
+      background: transparent; border: 0; color: var(--muted);
+      font: 500 .75rem/1 Outfit, sans-serif; letter-spacing: .08em;
+      padding: 8px 11px; cursor: pointer; min-height: 36px;
+    }
+    html[lang="de"] .lang [data-set="de"],
+    html[lang="en"] .lang [data-set="en"] { background: var(--gold); color: #1a140e; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: .75rem 1.25rem; border-radius: 2px;
+      text-decoration: none; font-weight: 500; font-size: .92rem;
+      border: 1px solid var(--gold); cursor: pointer; color: var(--cream);
+      background: transparent; font-family: inherit;
+    }
+    .btn:hover { background: rgba(201,163,106,.12); color: var(--gold-2); }
+    .btn-gold { background: var(--gold); color: #1a140e; border-color: var(--gold); }
+    .btn-gold:hover { background: var(--gold-2); color: #1a140e; }
+    .menu-toggle {
+      display: none; background: transparent; border: 1px solid var(--line);
+      color: var(--cream); width: 44px; height: 44px; cursor: pointer;
+    }
+
+    /* hero */
+    .hero { padding: clamp(36px, 6vw, 88px) 0 24px; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.05fr .95fr;
+      gap: clamp(28px, 5vw, 72px); align-items: start;
+    }
+    h1 { font-size: clamp(3.3rem, 8.4vw, 7rem); letter-spacing: -.05em; }
+    h1 em { font-style: italic; color: var(--gold-2); font-weight: 500; }
+    .tagline {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+      font-style: italic; color: var(--gold); margin: 12px 0 18px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 8px; }
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 18px 22px; margin-top: 40px; padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    .stats strong {
+      display: block; font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.55rem, 2.4vw, 2.05rem); color: var(--gold-2);
+      letter-spacing: -.03em; font-weight: 600;
+    }
+    .stats span { display: block; color: var(--muted); font-size: .82rem; max-width: 22ch; line-height: 1.4; margin-top: 4px; }
+    .portrait {
+      position: relative;
+      align-self: start;
+      width: 100%;
+    }
+    .portrait img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1600 / 1109;
+      object-fit: contain;
+      object-position: center;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .portrait figcaption {
+      position: absolute; left: 16px; bottom: 16px;
+      font-size: .7rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--cream); background: rgba(14,12,11,.55); padding: 6px 10px;
+    }
+
+    /* proof bar */
+    .proof {
+      border-block: 1px solid var(--line);
+      padding: 22px 0;
+      margin: 12px 0 0;
+    }
+    .proof-row {
+      display: flex; flex-wrap: wrap; gap: 10px 28px;
+      justify-content: space-between; color: var(--muted); font-size: .82rem;
+    }
+    .proof-row strong { display: block; color: var(--cream); font-weight: 500; font-size: .9rem; }
+
+    section { padding: clamp(64px, 9vw, 112px) 0; border-bottom: 1px solid var(--line); }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
+    .split > figure img { width: 100%; height: auto; max-height: 640px; object-fit: cover; object-position: center 20%; border: 1px solid var(--line); }
+    blockquote {
+      margin: 28px 0 0; padding: 0; border-left: 2px solid var(--gold);
+      padding-left: 20px;
+    }
+    blockquote p {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.55rem; font-style: italic; color: var(--cream);
+      line-height: 1.3; margin: 0 0 8px;
+    }
+    blockquote footer { color: var(--gold); font-size: .85rem; letter-spacing: .08em; }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
+    .pills span {
+      border: 1px solid var(--line); padding: 8px 12px; font-size: .85rem; color: var(--cream);
+    }
+
+    .dates { display: grid; gap: 12px; margin-top: 28px; }
+    .date {
+      display: grid; grid-template-columns: auto 1fr; gap: 18px 28px;
+      align-items: center; padding: 18px 22px; background: var(--bg-2);
+      border: 1px solid var(--line); border-left: 3px solid var(--gold);
+    }
+    .date time {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--gold-2); white-space: nowrap;
+    }
+    .date p { margin: 0; }
+    .date strong { color: var(--cream); font-weight: 500; }
+
+    /* social */
+    .channels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
+    .channel {
+      background: var(--bg-2); border: 1px solid var(--line); padding: 22px 22px 20px;
+      display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: inherit;
+      min-height: 100%;
+    }
+    .channel:hover { border-color: var(--gold); }
+    .channel .net { color: var(--gold); font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; }
+    .channel strong {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2.05rem; color: var(--cream); letter-spacing: -.03em;
+    }
+    .channel p { margin: 0; font-size: .88rem; }
+    .channel .handle { margin-top: auto; padding-top: 12px; color: var(--gold-2); font-size: .82rem; }
+    .placeholder {
+      border-style: dashed;
+      background: transparent;
+    }
+    .placeholder strong { font-size: 1.35rem; color: var(--gold-2); }
+    .note { font-size: .82rem; color: var(--muted); margin-top: 16px; }
+
+    /* videos */
+    .featured-video { position: relative; margin-top: 8px; }
+    .featured-video img, .featured-video iframe {
+      width: 100%; aspect-ratio: 16/9; object-fit: cover; border: 1px solid var(--line); background: #000;
+    }
+    .play-btn {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      background: linear-gradient(transparent 40%, rgba(14,12,11,.45));
+      border: 0; cursor: pointer; color: inherit; width: 100%;
+    }
+    .play-btn span {
+      width: 76px; height: 76px; border-radius: 50%;
+      background: var(--gold); color: #1a140e;
+      display: grid; place-items: center; font-size: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+    .vid-title {
+      position: absolute; left: 20px; bottom: 18px; margin: 0; color: var(--cream);
+      font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.5rem; text-shadow: 0 2px 16px #000;
+    }
+    .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; align-items: start; }
+    .video-grid a { text-decoration: none; color: inherit; display: block; }
+    .video-grid img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center; border: 1px solid var(--line); }
+    .video-grid a:hover img { border-color: var(--gold); }
+    .video-grid p { margin: 8px 0 0; color: var(--cream); font-size: .92rem; }
+
+    /* music */
+    .covers { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 22px; align-items: start; }
+    .covers a { text-decoration: none; color: var(--muted); font-size: .75rem; display: block; }
+    .covers img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: center; border: 1px solid var(--line); margin-bottom: 6px; display: block; }
+    .covers a:hover { color: var(--gold-2); }
+
+    /* formats */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 24px; }
+    .card { background: var(--bg-2); border: 1px solid var(--line); padding: 24px 24px 22px; }
+    .card h3 { margin-bottom: .4em; }
+    .card p { margin-bottom: 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .tags span { border: 1px solid var(--line); padding: 5px 9px; font-size: .78rem; color: var(--cream); }
+
+    /* refs */
+    .refs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); margin-top: 28px; }
+    .refs article { background: var(--bg); padding: 22px; }
+    .refs h3 { font-size: 1.25rem; margin-bottom: .45em; color: var(--gold-2); }
+    .refs p { margin: 0; font-size: .92rem; }
+
+    /* booking */
+    .booking { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(24px, 5vw, 64px); }
+    form { display: grid; gap: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: grid; gap: 5px; font-size: .82rem; color: var(--muted); }
+    input, select, textarea {
+      font: inherit; color: var(--cream); background: var(--bg-2);
+      border: 1px solid var(--line); border-radius: 2px; padding: .7rem .8rem; min-height: 46px; width: 100%;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    .contact-card { padding: 8px 0 0; }
+    .contact-card h3 { margin-bottom: 8px; }
+    .contact-card a.mail { font-size: 1.15rem; }
+
+    footer {
+      padding: 36px 0 110px; color: var(--muted); font-size: .82rem;
+    }
+    .foot {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+      align-items: flex-start;
+    }
+    .socials { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+    .socials a { color: var(--cream); text-decoration: none; }
+    .socials a:hover { color: var(--gold-2); }
+
+    .dock {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;
+      display: none;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      background: rgba(14,12,11,.94); border-top: 1px solid var(--line);
+    }
+    .dock .btn { width: 100%; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .split, .booking, .cards, .channels, .refs, .video-grid { grid-template-columns: 1fr; }
+      .channels { grid-template-columns: 1fr 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .covers { grid-template-columns: repeat(3, 1fr); }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+      .nav.open .nav-links {
+        display: flex; flex-direction: column; align-items: flex-start;
+        position: absolute; left: 0; right: 0; top: 72px;
+        background: var(--bg); border-bottom: 1px solid var(--line);
+        padding: 16px 20px 22px;
+      }
+      .dock { display: block; }
+      .portrait img { aspect-ratio: 1600 / 1109; }
+    }
+    @media (max-width: 560px) {
+      .channels { grid-template-columns: 1fr; }
+      .wrap { width: min(1160px, calc(100% - 28px)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="btn" href="#anfragen" style="position:absolute;left:-999px;top:8px" onfocus="this.style.left='8px'">
+    <span data-i="de">Zum Booking springen</span><span data-i="en">Skip to booking</span>
+  </a>
+
+  <header class="site-header">
+    <div class="wrap nav" id="nav">
+      <a class="brand" href="#top">Katharina Garrard <span>Voice of Violin</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" id="menuBtn">☰</button>
+      <nav class="nav-links" id="menu">
+        <a href="#ueber"><span data-i="de">Über</span><span data-i="en">About</span></a>
+        <a href="#konzert"><span data-i="de">Konzert</span><span data-i="en">Concert</span></a>
+        <a href="#kanaele"><span data-i="de">Kanäle</span><span data-i="en">Channels</span></a>
+        <a href="#formate"><span data-i="de">Formate</span><span data-i="en">Formats</span></a>
+        <a href="#referenzen"><span data-i="de">Referenzen</span><span data-i="en">References</span></a>
+        <a href="#termine"><span data-i="de">Termine</span><span data-i="en">Dates</span></a>
+        <a href="#anfragen"><span data-i="de">Anfragen</span><span data-i="en">Enquire</span></a>
+      </nav>
+      <div class="nav-tools">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-set="de">DE</button>
+          <button type="button" data-set="en">EN</button>
+        </div>
+        <a class="btn btn-gold" href="#anfragen"><span data-i="de">Anfragen</span><span data-i="en">Enquire</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Voice of Violin · Booking 2027</p>
+          <h1>Katharina<br><em>Garrard</em></h1>
+          <p class="tagline">Eine Stimme – viele Saiten</p>
+          <p class="lead" data-i="de">Crossover-Violinistin, Sängerin, Pianistin und Komponistin aus Berlin. Violine, Gesang und Klavier – geschrieben, gespielt und produziert aus einer Hand.</p>
+          <p class="lead" data-i="en">Crossover violinist, singer, pianist and composer from Berlin. Violin, voice and piano — written, performed and produced by her alone.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#anfragen"><span data-i="de">Jetzt anfragen</span><span data-i="en">Enquire now</span></a>
+            <a class="btn" href="#videos"><span data-i="de">Showreel ansehen</span><span data-i="en">Watch the showreel</span></a>
+          </div>
+          <p style="font-size:.88rem;margin:8px 0 0" data-i="de">Nennen Sie uns Ihren Wunschtermin. Wir prüfen die Verfügbarkeit und melden uns rasch. Gage auf Anfrage.</p>
+          <p style="font-size:.88rem;margin:8px 0 0" data-i="en">Tell us your preferred date. We will check availability and get back to you promptly. Fee on request.</p>
+        </div>
+        <figure class="portrait">
+          <img src="assets/hero-portrait.jpg" width="1600" height="1109" alt="Katharina Garrard, Schwarz-Weiss-Porträt mit Violine">
+          <figcaption>Voice of Violin</figcaption>
+        </figure>
+      </div>
+          <div class="stats">
+            <div>
+              <strong>100.000</strong>
+              <span data-i="de">Publikum bei der ZDF-Silvestergala am Brandenburger Tor</span>
+              <span data-i="en">Audience at the ZDF New Year’s Eve gala, Brandenburg Gate</span>
+            </div>
+            <div>
+              <strong>148.016</strong>
+              <span data-i="de">Aufrufe für „Queen of the Night“ auf YouTube</span>
+              <span data-i="en">Views for “Queen of the Night” on YouTube</span>
+            </div>
+            <div>
+              <strong>9.254</strong>
+              <span data-i="de">monatliche Hörerinnen und Hörer auf Spotify</span>
+              <span data-i="en">monthly listeners on Spotify</span>
+            </div>
+            <div>
+              <strong>422.305</strong>
+              <span data-i="de">Aufrufe auf ihrem YouTube-Kanal</span>
+              <span data-i="en">views on her YouTube channel</span>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <div class="proof">
+      <div class="wrap proof-row">
+        <div><strong>ZDF-Silvestergala</strong><span data-i="de">Brandenburger Tor · Solo-Violinistin mit Alex Christensen</span><span data-i="en">Brandenburg Gate · solo violinist with Alex Christensen</span></div>
+        <div><strong>Potsdamer Schlössernacht</strong><span data-i="de">Main Act Violin-Lasershow</span><span data-i="en">Main act, violin laser show</span></div>
+        <div><strong>Schwetzinger Lichterfest</strong><span data-i="de">Solo-Violinshow</span><span data-i="en">Solo violin show</span></div>
+        <div><strong>Britzer Gartennacht</strong><span data-i="de">Main Act Violine &amp; Lichtorchester</span><span data-i="en">Main act, violin and light orchestra</span></div>
+        <div><strong data-i="de">Tourneen</strong><strong data-i="en">Tours</strong><span>Michael Bublé · Josh Groban</span></div>
+      </div>
+    </div>
+
+    <section id="ueber">
+      <div class="wrap split">
+        <figure>
+          <img src="assets/studio.jpg" width="942" height="631" alt="Katharina Garrard in ihrem Studio, vor einem Bildschirm mit Albumcover, Tastatur und Geige">
+        </figure>
+        <div>
+          <p class="eyebrow"><span data-i="de">Die Künstlerin</span><span data-i="en">The artist</span></p>
+          <h2 data-i="de">Über Katharina</h2>
+          <h2 data-i="en">About Katharina</h2>
+          <p class="lead" data-i="de">Katharina Garrard lässt die Geige singen – zwischen Mozart, modernen Beats und eigenen Songs.</p>
+          <p class="lead" data-i="en">Katharina Garrard makes the violin sing — between Mozart, contemporary beats and her own songs.</p>
+          <p data-i="de">Ihre erste professionelle Ausbildung an der Violine begann mit zwölf Jahren an der Spezialschule für Musik „Hanns Eisler“ in Berlin. Später studierte sie Gesang an der Hochschule für Musik in Berlin und vertiefte Klavier, Rhythmus und Bühne. Was sie sucht, ist eine eigene Sprache: klassische Struktur, elektronischer Puls, Stimme und Geige in einem Bild.</p>
+          <p data-i="en">She began her first professional violin training at the age of twelve at the Spezialschule für Musik “Hanns Eisler” in Berlin. She later studied voice at the Hochschule für Musik in Berlin and continued to work on piano, rhythm and stage craft. What she is after is a language of her own: classical structure, an electronic pulse, voice and violin in a single picture.</p>
+          <p data-i="de">Auf Tourneen und Konzerten stand sie mit Michael Bublé, Josh Groban, Helene Fischer, Roland Kaiser, Alex Christensen und Gregorian auf der Bühne; im Fernsehen unter anderem mit Andrea Bocelli und Jennifer Lopez. Im Hansa Studio Berlin wirkte sie an Produktionen für Roland Kaiser, Udo Jürgens und Hape Kerkeling mit, außerdem an Film- und Fernseharbeiten wie „Ice Age 2“ und „Tatort“.</p>
+          <p data-i="en">On tour and in concert she has shared the stage with Michael Bublé, Josh Groban, Helene Fischer, Roland Kaiser, Alex Christensen and Gregorian; on television, among others, with Andrea Bocelli and Jennifer Lopez. At Hansa Studio Berlin she contributed to recordings for Roland Kaiser, Udo Jürgens and Hape Kerkeling, as well as to film and television work including Ice Age 2 and Tatort.</p>
+          <p data-i="de">2016 entschied sie sich für den eigenen Weg. Unter dem Namen Voice of Violin schreibt, arrangiert und produziert sie ihre Musik selbst. 2023 erschien das Album „Caprice“.</p>
+          <p data-i="en">In 2016 she chose a path of her own. Under the name Voice of Violin she writes, arranges and produces her music herself. Her album “Caprice” was released in 2023.</p>
+          <blockquote>
+            <p>„Musik soll Herzen berühren und Gefühle entfalten.“</p>
+            <footer>Katharina Garrard</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="konzert">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Voice of Violin</p>
+          <h2 data-i="de">Eine Stimme – viele Saiten</h2>
+          <h2 data-i="en">One voice – many strings</h2>
+          <p class="lead" data-i="de">90 Minuten reine Spielzeit plus Pause. Eine Kompaktfassung ist möglich.</p>
+          <p class="lead" data-i="en">90 minutes of pure performance time, plus an interval. A shorter version is possible.</p>
+          <p data-i="de">Violine, Gesang und Flügel aus einer Hand: Klassik mit Beat, Balladen am Klavier, eigene Songs und vertraute Melodien – moderiert mit Humor und Wärme, mit einem Publikum, das mitsingt.</p>
+          <p data-i="en">Violin, voice and grand piano from a single artist: classical music with a beat, piano ballads, original songs and familiar melodies — hosted with humour and warmth, and an audience that sings along.</p>
+          <div class="pills">
+            <span data-i="de">Solo — Violine, Gesang und Klavier</span><span data-i="en">Solo — violin, voice and piano</span>
+            <span data-i="de">Duo — Violine &amp; Cello</span><span data-i="en">Duo — violin &amp; cello</span>
+            <span data-i="de">Trio — Violine &amp; zwei Cellistinnen</span><span data-i="en">Trio — violin &amp; two cellists</span>
+          </div>
+          <p data-i="de">Besetzung und Länge nach Absprache.</p>
+          <p data-i="en">Line-up and running time by arrangement.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#anfragen"><span data-i="de">Konzert anfragen</span><span data-i="en">Request this concert</span></a>
+          </div>
+        </div>
+        <figure>
+          <img src="assets/concert-schalotte.jpg" width="687" height="386" alt="Katharina Garrard live im Theater Schalotte Berlin 2025, mit zwei Cellistinnen und Flügel">
+          <figcaption style="color:var(--muted);font-size:.82rem;margin-top:8px">Theater Schalotte Berlin, 2025</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="kanaele">
+      <div class="wrap">
+        <p class="eyebrow"><span data-i="de">Soziale Medien &amp; Streaming</span><span data-i="en">Social media &amp; streaming</span></p>
+        <h2 data-i="de">Wachstum auf den Kanälen</h2>
+        <h2 data-i="en">Growth on her channels</h2>
+        <p class="lead" data-i="de">Bevor der Saal sich füllt, kennt ein Teil des Publikums ihre Songs bereits – von Spotify, YouTube, Instagram und TikTok. Katharina bewirbt ihre Konzerte auf den eigenen Kanälen.</p>
+        <p class="lead" data-i="en">Before the hall fills, part of the audience already knows her songs — from Spotify, YouTube, Instagram and TikTok. Katharina also promotes her concerts on her own channels.</p>
+        <div class="channels">
+          <a class="channel" href="https://www.youtube.com/@katharinagarrard" target="_blank" rel="noopener noreferrer">
+            <span class="net">YouTube</span>
+            <strong>9.200</strong>
+            <p data-i="de">Abonnenten · 422.305 Aufrufe · 49 Videos. „Queen of the Night“: 148.016 Aufrufe. „Caprice – Paganini Remix“: 71.271 Aufrufe.</p>
+            <p data-i="en">subscribers · 422,305 views · 49 videos. “Queen of the Night”: 148,016 views. “Caprice – Paganini Remix”: 71,271 views.</p>
+            <span class="handle">@katharinagarrard</span>
+          </a>
+          <a class="channel" href="https://open.spotify.com/artist/5ESKlJG2qcECKT3XkzJ5mm" target="_blank" rel="noopener noreferrer">
+            <span class="net">Spotify</span>
+            <strong>9.254</strong>
+            <p data-i="de">monatliche Hörerinnen und Hörer. Meistgespielt: „Queen of the Night“ (48.100), „Forever Yours“ (26.985), „Caprice Extended“ (13.427).</p>
+            <p data-i="en">monthly listeners. Most played: “Queen of the Night” (48,100), “Forever Yours” (26,985), “Caprice Extended” (13,427).</p>
+            <span class="handle">open.spotify.com</span>
+          </a>
+          <a class="channel" href="https://www.tiktok.com/@katharina.garrard" target="_blank" rel="noopener noreferrer">
+            <span class="net">TikTok</span>
+            <strong>2.346</strong>
+            <p data-i="de">Follower · 13.600 Likes · 232 Videos.</p>
+            <p data-i="en">followers · 13,600 likes · 232 videos.</p>
+            <span class="handle">@katharina.garrard</span>
+          </a>
+          <a class="channel placeholder" href="https://www.instagram.com/katharina.garrard/" target="_blank" rel="noopener noreferrer">
+            <span class="net">Instagram</span>
+            <strong>[X Folgerinnen]</strong>
+            <p data-i="de">Zahl bitte ergänzen. Das Profil ist öffentlich unter @katharina.garrard.</p>
+            <p data-i="en">Please add the follower count. The public profile is @katharina.garrard.</p>
+            <span class="handle">@katharina.garrard</span>
+          </a>
+          <a class="channel placeholder" href="https://www.facebook.com/voiceofviolin.de" target="_blank" rel="noopener noreferrer">
+            <span class="net">Facebook</span>
+            <strong>[X Abonnenten]</strong>
+            <p data-i="de">Zahl bitte ergänzen. Seite: voiceofviolin.de.</p>
+            <p data-i="en">Please add the follower count. Page: voiceofviolin.de.</p>
+            <span class="handle">facebook.com/voiceofviolin.de</span>
+          </a>
+        </div>
+        <p class="note" data-i="de">Stand der verifizierten Zahlen: 3. Dezember 2026, Europe/Berlin. Quellen: YouTube-Kanal und Infoseite, einzelne Videoseiten, Spotify-Artistpage, TikTok-Profil. Instagram- und Facebook-Zahlen waren beim Abruf nicht zuverlässig lesbar und bleiben bewusst als Platzhalter.</p>
+        <p class="note" data-i="en">Verified figures as of 3 December 2026, Europe/Berlin. Sources: YouTube channel and about page, individual video pages, Spotify artist page, TikTok profile. Instagram and Facebook counts could not be read reliably and are left as placeholders.</p>
+      </div>
+    </section>
+
+    <section id="videos">
+      <div class="wrap">
+        <p class="eyebrow">Video</p>
+        <h2 data-i="de">Showreel und Konzerte</h2>
+        <h2 data-i="en">Showreel and live films</h2>
+        <div class="featured-video" id="showreel">
+          <img src="assets/yt-ECin9c702a8.jpg" width="1280" height="720" alt="Showreel: Katharina Garrard bei der Potsdamer Schlössernacht, Violin-Lasershow">
+          <button class="play-btn" type="button" data-yt="ECin9c702a8" aria-label="Showreel abspielen">
+            <span>▶</span>
+            <p class="vid-title" data-i="de">Showreel — u. a. Potsdamer Schlössernacht</p>
+            <p class="vid-title" data-i="en">Showreel — including Potsdamer Schlössernacht</p>
+          </button>
+        </div>
+        <div class="video-grid">
+          <a href="https://www.youtube.com/watch?v=O9Rb40JxEpk" target="_blank" rel="noopener noreferrer">
+            <img src="assets/yt-O9Rb40JxEpk.jpg" width="1280" height="720" alt="Konzert live: Violine, Gesang und Klavier">
+            <p data-i="de">Konzert live — Violine · Gesang · Klavier</p>
+            <p data-i="en">Live concert — violin, voice, piano</p>
+          </a>
+          <a href="https://www.youtube.com/watch?v=2G1iMF0WRXk" target="_blank" rel="noopener noreferrer">
+            <img src="assets/yt-2G1iMF0WRXk.jpg" width="1280" height="720" alt="Violin Show, Katharina Garrard">
+            <p data-i="de">Violin Show / Pop violinist</p>
+            <p data-i="en">Violin Show / Pop violinist</p>
+          </a>
+          <a href="https://www.youtube.com/watch?v=iKLfmef4Uq8" target="_blank" rel="noopener noreferrer">
+            <img src="assets/yt-iKLfmef4Uq8.jpg" width="1280" height="720" alt="Violinshow mit Lichtorchester">
+            <p data-i="de">Violinshow mit Lichtorchester</p>
+            <p data-i="en">Violin show with light orchestra</p>
+          </a>
+          <a href="https://www.youtube.com/watch?v=MhCkDYFfKEk" target="_blank" rel="noopener noreferrer">
+            <img src="assets/yt-MhCkDYFfKEk.jpg" width="1280" height="720" alt="Queen of the Night, Music Video">
+            <p>Queen of the Night · 148.016 <span data-i="de">Aufrufe</span><span data-i="en">views</span></p>
+          </a>
+          <a href="https://www.youtube.com/watch?v=QIu3jHdwda4" target="_blank" rel="noopener noreferrer">
+            <img src="assets/yt-QIu3jHdwda4-hq.jpg" width="480" height="360" alt="Caprice, Paganini Remix">
+            <p>Caprice – Paganini Remix · 71.271 <span data-i="de">Aufrufe</span><span data-i="en">views</span></p>
+          </a>
+          <a href="https://www.youtube.com/watch?v=SZQoA-dOZ3I" target="_blank" rel="noopener noreferrer">
+            <img src="assets/yt-SZQoA-dOZ3I.jpg" width="1280" height="720" alt="O Fortuna Remix, Violin on Fire">
+            <p>O Fortuna Remix — Violin on Fire</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="musik">
+      <div class="wrap split">
+        <figure>
+          <img src="assets/hero-pink.jpg" width="852" height="762" alt="Katharina Garrard spielt Violine vor einem magenta Farblichthintergrund">
+        </figure>
+        <div>
+          <p class="eyebrow"><span data-i="de">Hören</span><span data-i="en">Listen</span></p>
+          <h2 data-i="de">Eigene Songs</h2>
+          <h2 data-i="en">Original songs</h2>
+          <p class="lead" data-i="de">Klassische Violine, moderne Beats und Kompositionen, die Katharina selbst schreibt und produziert.</p>
+          <p class="lead" data-i="en">Classical violin, contemporary beats and compositions that Katharina writes and produces herself.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="https://open.spotify.com/artist/5ESKlJG2qcECKT3XkzJ5mm" target="_blank" rel="noopener noreferrer"><span data-i="de">Auf Spotify hören</span><span data-i="en">Listen on Spotify</span></a>
+          </div>
+          <div class="covers">
+            <a href="https://katharinagarrard.bandcamp.com/track/fading-away" target="_blank" rel="noopener noreferrer">
+              <img src="assets/cover-fading.jpg" width="300" height="300" alt="Cover: Fading Away">Fading Away
+            </a>
+            <a href="https://katharinagarrard.bandcamp.com/track/forever-yours" target="_blank" rel="noopener noreferrer">
+              <img src="assets/cover-forever.jpg" width="300" height="300" alt="Cover: Forever Yours">Forever Yours
+            </a>
+            <a href="https://katharinagarrard.bandcamp.com/track/voice-of-saint-sa-ns" target="_blank" rel="noopener noreferrer">
+              <img src="assets/cover-saintsaens.jpg" width="300" height="300" alt="Cover: Voice of Saint-Saëns">Voice of Saint-Saëns
+            </a>
+            <a href="https://katharinagarrard.bandcamp.com/track/caprice" target="_blank" rel="noopener noreferrer">
+              <img src="assets/cover-caprice.jpg" width="300" height="300" alt="Cover: Caprice">Caprice
+            </a>
+            <a href="https://katharinagarrard.bandcamp.com/track/queen-of-the-night" target="_blank" rel="noopener noreferrer">
+              <img src="assets/cover-qotn.jpg" width="300" height="300" alt="Cover: Queen of the Night">Queen of the Night
+            </a>
+            <a href="https://katharinagarrard.bandcamp.com/track/black-swan" target="_blank" rel="noopener noreferrer">
+              <img src="assets/cover-blackswan.jpg" width="300" height="300" alt="Cover: Black Swan">Black Swan
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="formate">
+      <div class="wrap">
+        <p class="eyebrow"><span data-i="de">Für Veranstalter und Agenturen</span><span data-i="en">For promoters and agencies</span></p>
+        <h2 data-i="de">Formate</h2>
+        <h2 data-i="en">Formats</h2>
+        <div class="cards">
+          <article class="card">
+            <h3 data-i="de">A · Konzert „Eine Stimme – viele Saiten“</h3>
+            <h3 data-i="en">A · Concert “One voice – many strings”</h3>
+            <p data-i="de">Etwa 90 Minuten reine Spielzeit plus Pause, auch kompakt. Für Theater, Kulturhäuser, Schlösser, Kirchen und Kurhäuser. Solo, Duo oder Trio.</p>
+            <p data-i="en">Around 90 minutes of pure performance time plus an interval, or a shorter version. For theatres, cultural venues, palaces, churches and spa halls. Solo, duo or trio.</p>
+          </article>
+          <article class="card">
+            <h3 data-i="de">B · Showformate für Events und Galas</h3>
+            <h3 data-i="en">B · Show formats for events and galas</h3>
+            <p data-i="de">10 bis 45 Minuten, Länge nach Absprache. Für Firmenfeiern, Galas, Agenturen und Produktpräsentationen.</p>
+            <p data-i="en">10 to 45 minutes, running time by arrangement. For corporate events, galas, agencies and product launches.</p>
+            <div class="tags">
+              <span>Violine &amp; LED</span>
+              <span>Violine &amp; Laser</span>
+              <span data-i="de">Violine &amp; Feuer</span><span data-i="en">Violin &amp; fire</span>
+              <span>Beatbox</span>
+              <span data-i="de">Tänzer</span><span data-i="en">Dancers</span>
+              <span>Flying Violin</span>
+              <span>Violinbattle</span>
+              <span>Violine &amp; DJ</span>
+              <span>Trio</span>
+            </div>
+          </article>
+          <article class="card">
+            <h3 data-i="de">C · Open Air, Stadtfeste, Festivals</h3>
+            <h3 data-i="en">C · Open air, city festivals, festivals</h3>
+            <p data-i="de">Als Main Act oder eigenes Programm, inklusive Licht- und Lasershow – wie bei der Potsdamer Schlössernacht oder dem Schwetzinger Lichterfest.</p>
+            <p data-i="en">As a main act or a self-contained programme, including light and laser show — as at Potsdamer Schlössernacht or the Schwetzingen Festival of Lights.</p>
+          </article>
+          <article class="card">
+            <h3 data-i="de">D · Weihnachts- und Neujahrsprogramm</h3>
+            <h3 data-i="en">D · Christmas and New Year programme</h3>
+            <p data-i="de">Für festliche Konzerte und Silvestergalas.</p>
+            <p data-i="en">For festive concerts and New Year’s Eve galas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="referenzen">
+      <div class="wrap">
+        <p class="eyebrow"><span data-i="de">Bühne, Studio, Bild</span><span data-i="en">Stage, studio, screen</span></p>
+        <h2 data-i="de">Referenzen</h2>
+        <h2 data-i="en">Selected references</h2>
+        <div class="refs">
+          <article>
+            <h3 data-i="de">Bühne und Open Air</h3>
+            <h3 data-i="en">Stage and open air</h3>
+            <p data-i="de">ZDF-Silvestergala am Brandenburger Tor (rund 100.000 Menschen plus TV, Solo-Violinistin mit Alex Christensen), Potsdamer Schlössernacht, Schwetzinger Lichterfest, Britzer Gartennacht, Festival of Lights Berlin, Botanische Nacht Berlin.</p>
+            <p data-i="en">ZDF New Year’s Eve gala at the Brandenburg Gate (around 100,000 people plus television, solo violinist with Alex Christensen), Potsdamer Schlössernacht, Schwetzingen Festival of Lights, Britzer Gartennacht, Festival of Lights Berlin, Botanische Nacht Berlin.</p>
+          </article>
+          <article>
+            <h3 data-i="de">Tourneen und Konzerte</h3>
+            <h3 data-i="en">Tours and concerts</h3>
+            <p>Michael Bublé, Josh Groban, Roland Kaiser, Helene Fischer, Alex Christensen, Gregorian.</p>
+          </article>
+          <article>
+            <h3 data-i="de">Fernsehen</h3>
+            <h3 data-i="en">Television</h3>
+            <p data-i="de">Als Gastmusikerin unter anderem mit Jennifer Lopez und Lana Del Rey (Echo), Michael Bublé und Andrea Bocelli (Wetten, dass..?), Helene Fischer (Bambi).</p>
+            <p data-i="en">As a guest musician, among others with Jennifer Lopez and Lana Del Rey (Echo), Michael Bublé and Andrea Bocelli (Wetten, dass..?), Helene Fischer (Bambi).</p>
+          </article>
+          <article>
+            <h3 data-i="de">Studio und Film</h3>
+            <h3 data-i="en">Studio and film</h3>
+            <p data-i="de">Hansa Studio Berlin: Roland Kaiser, Udo Jürgens, Hape Kerkeling. Film und TV: „Ice Age 2“, „Tatort“.</p>
+            <p data-i="en">Hansa Studio Berlin: Roland Kaiser, Udo Jürgens, Hape Kerkeling. Film and TV: Ice Age 2, Tatort.</p>
+          </article>
+          <article>
+            <h3>2026</h3>
+            <p data-i="de">Champions-League-Hymne, Red Bull Arena Leipzig.</p>
+            <p data-i="en">Champions League anthem, Red Bull Arena Leipzig.</p>
+          </article>
+          <article>
+            <h3 data-i="de">Für Veranstalter</h3>
+            <h3 data-i="en">For presenters</h3>
+            <p data-i="de">Spieldauer 90 Minuten plus Pause, Kompaktfassung möglich. Beschallung durch das Haus, Backline, Flügel oder Klavier, Licht. Technical Rider und Pressefotos auf Anfrage. Gage auf Anfrage, Fahrt- und Hotelkosten zusätzlich.</p>
+            <p data-i="en">Running time 90 minutes plus interval; a shorter version is possible. House PA, backline, grand piano or piano, lighting. Technical rider and press photos on request. Fee on request; travel and hotel in addition.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="termine">
+      <div class="wrap">
+        <p class="eyebrow">2027</p>
+        <h2 data-i="de">Termine</h2>
+        <h2 data-i="en">Upcoming dates</h2>
+        <div class="dates">
+          <article class="date">
+            <time datetime="2027-02-26">26.02.2027</time>
+            <p><strong>München</strong> — Deutsches Theater, Silbersaal</p>
+          </article>
+          <article class="date">
+            <time datetime="2027-03-07">07.03.2027</time>
+            <p><strong>Königs Wusterhausen</strong> — Kavalierhäuser-Festsaal · Eine Stimme – viele Saiten</p>
+          </article>
+          <article class="date">
+            <time datetime="2027-07-24">24.07.2027</time>
+            <p><strong>Schwetzinger Lichterfest</strong></p>
+          </article>
+        </div>
+        <p style="margin-top:18px">
+          <a href="https://www.katharinagarrard.com/termine/" target="_blank" rel="noopener noreferrer"><span data-i="de">Offizielle Termine auf katharinagarrard.com</span><span data-i="en">Official dates at katharinagarrard.com</span></a>
+        </p>
+      </div>
+    </section>
+
+    <section id="anfragen">
+      <div class="wrap booking">
+        <div class="contact-card">
+          <p class="eyebrow">Booking</p>
+          <h2 data-i="de">Anfragen</h2>
+          <h2 data-i="en">Enquiries</h2>
+          <h3>Osvaldo Felix</h3>
+          <p data-i="de">Agent von Katharina Garrard<br>O-Felix Booking &amp; Management</p>
+          <p data-i="en">Agent for Katharina Garrard<br>O-Felix Booking &amp; Management</p>
+          <p><a class="mail" href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
+          <p data-i="de">Schreiben Sie uns Datum, Ort, Gästezahl und Wunschformat. Wir prüfen die Verfügbarkeit und senden ein individuelles Angebot. Gage auf Anfrage.</p>
+          <p data-i="en">Tell us the date, city, audience size and preferred format. We will check availability and send a tailored offer. Fee on request.</p>
+          <p><a href="https://www.katharinagarrard.com" target="_blank" rel="noopener noreferrer"><span data-i="de">Offizielle Website</span><span data-i="en">Official website</span> → katharinagarrard.com</a></p>
+        </div>
+        <form id="booking-form" action="mailto:o.felix@katharinagarrard.com" method="post" enctype="text/plain">
+          <div class="form-row">
+            <label><span data-i="de">Name</span><span data-i="en">Name</span>
+              <input type="text" name="name" required autocomplete="name">
+            </label>
+            <label><span data-i="de">E-Mail</span><span data-i="en">Email</span>
+              <input type="email" name="email" required autocomplete="email">
+            </label>
+          </div>
+          <div class="form-row">
+            <label><span data-i="de">Datum</span><span data-i="en">Date</span>
+              <input type="date" name="date">
+            </label>
+            <label><span data-i="de">Stadt</span><span data-i="en">City</span>
+              <input type="text" name="city" autocomplete="address-level2">
+            </label>
+          </div>
+          <div class="form-row">
+            <label><span data-i="de">Veranstaltungsart</span><span data-i="en">Type of event</span>
+              <select name="type">
+                <option value=""><span data-i="de">Bitte wählen</span></option>
+                <option>Theater / Kulturhaus</option>
+                <option>Firmenveranstaltung</option>
+                <option>Gala</option>
+                <option>Agentur</option>
+                <option>Stadtfest</option>
+                <option>Sonstiges</option>
+              </select>
+            </label>
+            <label><span data-i="de">Wunschformat</span><span data-i="en">Preferred format</span>
+              <select name="format">
+                <option value="">Bitte wählen</option>
+                <option>Solo – Violine, Gesang und Klavier</option>
+                <option>Duo – Violine &amp; Cello</option>
+                <option>Trio – Violine &amp; zwei Cellistinnen</option>
+                <option>Violine &amp; LED</option>
+                <option>Violine &amp; Laser</option>
+                <option>Violine &amp; Feuer</option>
+                <option>Violine &amp; Beatboxer</option>
+                <option>Violine &amp; Tänzer</option>
+                <option>Flying Violin</option>
+                <option>Violinbattle</option>
+                <option>Violine &amp; DJ</option>
+              </select>
+            </label>
+          </div>
+          <label><span data-i="de">Anzahl der Gäste (optional)</span><span data-i="en">Audience size (optional)</span>
+            <input type="text" name="guests" inputmode="numeric">
+          </label>
+          <label><span data-i="de">Nachricht</span><span data-i="en">Message</span>
+            <textarea name="message" rows="5"></textarea>
+          </label>
+          <button class="btn btn-gold" type="submit"><span data-i="de">E-Mail öffnen</span><span data-i="en">Open email</span></button>
+          <p class="note" data-i="de">Der Button öffnet Ihr E-Mail-Programm mit den Angaben. Prüfen Sie den Entwurf vor dem Versand.</p>
+          <p class="note" data-i="en">The button opens your email application with these details. Please review the draft before sending.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>
+        <strong style="color:var(--cream);font-weight:500">Katharina Garrard · Voice of Violin</strong>
+        <p style="margin:.4em 0 0">Booking: Osvaldo Felix · O-Felix Booking &amp; Management<br>
+        <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a></p>
+        <p style="margin:.6em 0 0" data-i="de">Fotos aus der bestehenden Booking-Seite und von katharinagarrard.com. Bildnachweise laut Impressum der Künstlerin, unter anderem Bernhard Labecki.</p>
+        <p style="margin:.6em 0 0" data-i="en">Photographs from the existing booking site and katharinagarrard.com. Photo credits as listed in the artist’s legal notice, including Bernhard Labecki.</p>
+      </div>
+      <div class="socials">
+        <a href="https://www.katharinagarrard.com" target="_blank" rel="noopener noreferrer">Website</a>
+        <a href="https://www.instagram.com/katharina.garrard/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.youtube.com/@katharinagarrard" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://open.spotify.com/artist/5ESKlJG2qcECKT3XkzJ5mm" target="_blank" rel="noopener noreferrer">Spotify</a>
+        <a href="https://www.tiktok.com/@katharina.garrard" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://www.facebook.com/voiceofviolin.de" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.katharinagarrard.com/impressum/" target="_blank" rel="noopener noreferrer">Impressum</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="dock">
+    <a class="btn btn-gold" href="#anfragen"><span data-i="de">Jetzt anfragen</span><span data-i="en">Enquire now</span></a>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var stored = localStorage.getItem("kg-lang");
+      if (stored === "en" || stored === "de") root.lang = stored;
+      document.querySelectorAll(".lang [data-set]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          root.lang = btn.getAttribute("data-set");
+          localStorage.setItem("kg-lang", root.lang);
+        });
+      });
+      var nav = document.getElementById("nav");
+      var menuBtn = document.getElementById("menuBtn");
+      menuBtn.addEventListener("click", function () {
+        var open = nav.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      document.querySelectorAll("#menu a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          nav.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+      document.querySelectorAll(".play-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.getAttribute("data-yt");
+          var box = btn.parentElement;
+          box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1" title="Katharina Garrard showreel" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+        });
+      });
+      document.getElementById("booking-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var f = e.target;
+        var lang = document.documentElement.lang === "en" ? "en" : "de";
+        var subject = lang === "en"
+          ? "Booking enquiry: Katharina Garrard – Voice of Violin"
+          : "Booking-Anfrage: Katharina Garrard – Voice of Violin";
+        var body = [
+          (lang === "en" ? "Name: " : "Name: ") + (f.name.value || "–"),
+          "E-Mail: " + (f.email.value || "–"),
+          (lang === "en" ? "Date: " : "Datum: ") + (f.date.value || "–"),
+          (lang === "en" ? "City: " : "Stadt: ") + (f.city.value || "–"),
+          (lang === "en" ? "Type of event: " : "Veranstaltungsart: ") + (f.type.value || "–"),
+          (lang === "en" ? "Preferred format: " : "Wunschformat: ") + (f.format.value || "–"),
+          (lang === "en" ? "Audience size: " : "Gäste: ") + (f.guests.value || "–"),
+          "",
+          f.message.value || ""
+        ].join("\n");
+        location.href = "mailto:o.felix@katharinagarrard.com?subject=" +
+          encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      });
+    })();
+  </script>
+</body>
+</html>
