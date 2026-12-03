@@ -450,6 +450,21 @@
       line-height: 1.15;
     }
     .booking-role { margin: 0 0 .35em; color: var(--muted); }
+
+    .press-kit {
+      padding-top: 8px;
+      padding-bottom: 4px;
+      border-top: 1px solid var(--line);
+      margin-top: clamp(16px, 3vw, 32px);
+    }
+    .press-kit h2 { margin: 0 0 4px; }
+    .press-kit-actions {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      margin-top: 16px;
+    }
+    .press-kit-actions .btn { min-height: 48px; }
+
+
     .foot-booking { margin: .5em 0 0; line-height: 1.55; }
     .foot-booking strong { display: block; color: var(--cream); font-weight: 600; }
     .foot-booking a { color: var(--gold-2); }
@@ -1538,6 +1553,23 @@
             <p data-i="no" class="note">Knappen åpner e-postprogrammet ditt med opplysningene. Kontroller utkastet før du sender.</p>
             <p data-i="pl" class="note">Przycisk otwiera program pocztowy z tymi danymi. Sprawdź wersję roboczą przed wysłaniem.</p>
         </form>
+      </div>
+      <div class="wrap press-kit" id="presskit">
+        <h2 data-i="de">Pressemappe</h2>
+            <h2 data-i="en">Press kit</h2>
+            <h2 data-i="pt">Press kit</h2>
+            <h2 data-i="fr">Dossier de presse</h2>
+            <h2 data-i="da">Pressemappe</h2>
+            <h2 data-i="es">Dossier de prensa</h2>
+            <h2 data-i="it">Cartella stampa</h2>
+            <h2 data-i="nl">Perskit</h2>
+            <h2 data-i="sv">Presskit</h2>
+            <h2 data-i="no">Pressemappe</h2>
+            <h2 data-i="pl">Materiały prasowe</h2>
+        <div class="press-kit-actions">
+          <a class="btn" href="presskit/Katharina-Garrard-Press-Kit-EN.pdf" download="Katharina-Garrard-Press-Kit-EN.pdf"><span data-i="de">Press Kit herunterladen (EN)</span><span data-i="en">Download press kit (EN)</span><span data-i="pt">Baixar press kit (EN)</span><span data-i="fr">Télécharger le press kit (EN)</span><span data-i="da">Download press kit (EN)</span><span data-i="es">Descargar press kit (EN)</span><span data-i="it">Scarica il press kit (EN)</span><span data-i="nl">Press kit downloaden (EN)</span><span data-i="sv">Ladda ner presskit (EN)</span><span data-i="no">Last ned presskit (EN)</span><span data-i="pl">Pobierz press kit (EN)</span></a>
+          <a class="btn" href="presskit/Katharina-Garrard-Pressemappe-DE.pdf" download="Katharina-Garrard-Pressemappe-DE.pdf"><span data-i="de">Pressemappe herunterladen (DE)</span><span data-i="en">Download press kit (DE)</span><span data-i="pt">Baixar press kit (DE)</span><span data-i="fr">Télécharger le press kit (DE)</span><span data-i="da">Download pressemappe (DE)</span><span data-i="es">Descargar press kit (DE)</span><span data-i="it">Scarica il press kit (DE)</span><span data-i="nl">Press kit downloaden (DE)</span><span data-i="sv">Ladda ner presskit (DE)</span><span data-i="no">Last ned presskit (DE)</span><span data-i="pl">Pobierz press kit (DE)</span></a>
+        </div>
       </div>
     </section>
   </main>
