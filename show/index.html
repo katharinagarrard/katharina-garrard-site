@@ -135,6 +135,27 @@
   .sig{font-size:.95rem;line-height:1.7;color:#f2e8ec}
   .sig b{font-family:var(--serif);font-weight:500;font-size:1.35rem;letter-spacing:.02em}
   .sig a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+  /* language switcher */
+  .bar{padding-right:calc(clamp(18px,4vw,48px) + 104px)}
+  .lang{position:fixed;top:11px;right:clamp(12px,3vw,40px);z-index:60;font-family:var(--sans)}
+  .lang-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(29,26,24,.72);color:#fff;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 12px rgba(0,0,0,.18)}
+  .lang-btn:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+  .lang-btn svg{width:15px;height:15px}
+  .lang-panel{position:absolute;top:calc(100% + 10px);right:0;width:min(560px,calc(100vw - 24px));max-height:min(72svh,640px);overflow:auto;background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.22);padding:18px}
+  [dir=rtl] .lang-panel{right:auto;left:0}
+  .lang-panel[hidden]{display:none}
+  .lang-title{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);margin:0 4px 10px}
+  .lang-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:2px}
+  .lang-list button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:9px 12px;border-radius:10px;line-height:1.25}
+  .lang-list button:hover,.lang-list button:focus-visible{background:#f6eef1}
+  .lang-list button[aria-current=true]{background:var(--rose);color:#fff}
+  .lang-list b{display:block;font-weight:500;font-size:.95rem}
+  .lang-list small{display:block;font-size:.74rem;opacity:.7}
+  .lang{right:auto;inset-inline-end:clamp(12px,3vw,40px)}
+  [dir=rtl] .bar{padding-right:clamp(18px,4vw,48px);padding-left:calc(clamp(18px,4vw,48px) + 104px)}
+  [dir=rtl] .eyebrow,[dir=rtl] .roles,[dir=rtl] .meta,[dir=rtl] .btn,[dir=rtl] .scroll-hint,[dir=rtl] .zoom .over p,[dir=rtl] .arch .name p,[dir=rtl] .cta-mini{letter-spacing:.02em}
+  @media (max-width:520px){.lang-list{grid-template-columns:1fr}.bar .cta-mini{font-size:.62rem;letter-spacing:.16em}}
+
   footer{padding:30px 24px;text-align:center;font-size:.78rem;color:var(--soft)}
   footer a{color:var(--soft)}
 
@@ -161,8 +182,19 @@
 
 <header class="bar">
   <a class="mark" href="#top">K · G</a>
-  <a class="cta-mini" href="#anfrage">Konzert anfragen</a>
+  <a class="cta-mini" href="#anfrage" data-i18n="nav">Konzert anfragen</a>
 </header>
+
+<div class="lang" id="lang">
+  <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langPanel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5S9.4 5.2 12 2.5z"/></svg>
+    <span id="langCur">DE</span>
+  </button>
+  <div class="lang-panel" id="langPanel" hidden>
+    <div class="lang-title" data-i18n="lang">Sprache</div>
+    <ul class="lang-list" id="langList"></ul>
+  </div>
+</div>
 
 <!-- 1 · Intro -->
 <section class="intro" id="top">
@@ -174,12 +206,12 @@
     <line x1="56" y1="0" x2="56" y2="100" stroke="#1d1a18" stroke-width=".08"/>
   </svg>
   <div>
-    <div class="eyebrow">O-Felix Booking &amp; Management präsentiert</div>
+    <div class="eyebrow" data-i18n="pres">O-Felix Booking &amp; Management präsentiert</div>
     <h1>Katharina<em>Garrard</em></h1>
     <p class="sub">Eine Stimme – viele Saiten</p>
-    <div class="roles">Violine · Gesang · Klavier</div>
+    <div class="roles" data-i18n="roles">Violine · Gesang · Klavier</div>
   </div>
-  <div class="scroll-hint">Scrollen</div>
+  <div class="scroll-hint" data-i18n="scroll">Scrollen</div>
 </section>
 
 <!-- 2 · Frame grows to full screen -->
@@ -190,15 +222,15 @@
       <div class="shade"></div>
     </figure>
     <div class="over">
-      <h2>Aus einer Hand.</h2>
-      <p>Geschrieben · gespielt · produziert</p>
+      <h2 data-i18n="zh">Aus einer Hand.</h2>
+      <p data-i18n="zp">Geschrieben · gespielt · produziert</p>
     </div>
   </div>
 </section>
 
 <!-- 3 · Statement, words light up -->
 <section class="statement">
-  <p id="words">Katharina Garrard lässt die Geige singen – zwischen Mozart, modernen Beats und eigenen Songs. Ein Abend, an dem das Publikum mitsingt.</p>
+  <p id="words" data-i18n="st">Katharina Garrard lässt die Geige singen – zwischen Mozart, modernen Beats und eigenen Songs. Ein Abend, an dem das Publikum mitsingt.</p>
 </section>
 
 <!-- 4 · Arch reveal -->
@@ -207,7 +239,7 @@
     <div class="pic"><img src="../assets/hero-color.jpg" alt="Katharina Garrard im schwarzen Kleid mit Violine vor pinkem Licht"></div>
     <div class="name">
       <h2>Voice of Violin</h2>
-      <p>Crossover aus Berlin</p>
+      <p data-i18n="ap">Crossover aus Berlin</p>
     </div>
   </div>
 </section>
@@ -215,58 +247,58 @@
 <!-- 5 · Numbers -->
 <section class="block">
   <div class="head reveal">
-    <div class="eyebrow">Reichweite</div>
-    <h2>Ein Publikum, das sie schon kennt.</h2>
+    <div class="eyebrow" data-i18n="re">Reichweite</div>
+    <h2 data-i18n="rh">Ein Publikum, das sie schon kennt.</h2>
   </div>
   <div class="nums">
-    <div class="num reveal"><b data-count="100000">100.000</b><span>Zuschauer bei der ZDF-Silvestergala am Brandenburger Tor</span></div>
-    <div class="num reveal"><b data-count="420000" data-plus>420.000+</b><span>Aufrufe auf YouTube</span></div>
-    <div class="num reveal"><b data-count="145000" data-plus>145.000+</b><span>Aufrufe für „Queen of the Night“</span></div>
-    <div class="num reveal"><b data-count="15000">15.000</b><span>Follower auf Instagram</span></div>
+    <div class="num reveal"><b data-count="100000">100.000</b><span data-i18n="n1">Zuschauer bei der ZDF-Silvestergala am Brandenburger Tor</span></div>
+    <div class="num reveal"><b data-count="420000" data-plus>420.000+</b><span data-i18n="n2">Aufrufe auf YouTube</span></div>
+    <div class="num reveal"><b data-count="145000" data-plus>145.000+</b><span data-i18n="n3">Aufrufe für „Queen of the Night“</span></div>
+    <div class="num reveal"><b data-count="15000">15.000</b><span data-i18n="n4">Follower auf Instagram</span></div>
   </div>
 </section>
 
 <!-- 6 · Formats -->
 <section class="block" style="padding-top:0">
   <div class="head reveal">
-    <div class="eyebrow">Für Veranstalter und Agenturen</div>
-    <h2>Formate</h2>
+    <div class="eyebrow" data-i18n="fe">Für Veranstalter und Agenturen</div>
+    <h2 data-i18n="fh">Formate</h2>
   </div>
   <div class="rows">
     <article class="row reveal">
       <div class="ph"><img src="../assets/yt-O9Rb40JxEpk.jpg" alt="Konzert im Theater Schalotte Berlin mit zwei Cellistinnen und Flügel" loading="lazy"></div>
       <div class="tx">
         <div class="k">A</div>
-        <h3>Konzert „Eine Stimme – viele Saiten“</h3>
-        <p>Violine, Gesang und Flügel: Klassik mit Beat, Balladen am Klavier, eigene Songs und vertraute Melodien – moderiert mit Humor und Wärme.</p>
-        <div class="meta">90 Min. + Pause · Solo, Duo oder Trio · Theater, Kulturhäuser, Schlösser, Kirchen</div>
+        <h3 data-i18n="a1">Konzert „Eine Stimme – viele Saiten“</h3>
+        <p data-i18n="a2">Violine, Gesang und Flügel: Klassik mit Beat, Balladen am Klavier, eigene Songs und vertraute Melodien – moderiert mit Humor und Wärme.</p>
+        <div class="meta" data-i18n="a3">90 Min. + Pause · Solo, Duo oder Trio · Theater, Kulturhäuser, Schlösser, Kirchen</div>
       </div>
     </article>
     <article class="row reveal">
       <div class="ph"><img src="../assets/show-white-violin.jpg" alt="Katharina Garrard mit weißer Violine auf roter Bühne" loading="lazy" style="object-position:center 30%"></div>
       <div class="tx">
         <div class="k">B</div>
-        <h3>Showformate für Events und Galas</h3>
-        <p>Der Moment, über den die Gäste noch lange sprechen – auch mit Violine &amp; Feuer oder mit Tänzern.</p>
-        <div class="meta">10–45 Min. · Firmenfeiern, Galas, Agenturen, Produktpräsentationen</div>
+        <h3 data-i18n="b1">Showformate für Events und Galas</h3>
+        <p data-i18n="b2">Der Moment, über den die Gäste noch lange sprechen – auch mit Violine &amp; Feuer oder mit Tänzern.</p>
+        <div class="meta" data-i18n="b3">10–45 Min. · Firmenfeiern, Galas, Agenturen, Produktpräsentationen</div>
       </div>
     </article>
     <article class="row reveal">
       <div class="ph"><img src="../assets/yt-iKLfmef4Uq8.jpg" alt="Katharina Garrard spielt Violine in grünem Bühnenlicht" loading="lazy"></div>
       <div class="tx">
         <div class="k">C</div>
-        <h3>Open Air, Stadtfeste, Festivals</h3>
-        <p>Als Main Act oder eigenes Programm, inklusive Licht- und Lasershow – wie bei der Potsdamer Schlössernacht oder dem Schwetzinger Lichterfest.</p>
-        <div class="meta">Main Act · Licht &amp; Laser · auch international</div>
+        <h3 data-i18n="c1">Open Air, Stadtfeste, Festivals</h3>
+        <p data-i18n="c2">Als Main Act oder eigenes Programm, inklusive Licht- und Lasershow – wie bei der Potsdamer Schlössernacht oder dem Schwetzinger Lichterfest.</p>
+        <div class="meta" data-i18n="c3">Main Act · Licht &amp; Laser · auch international</div>
       </div>
     </article>
     <article class="row reveal">
       <div class="ph"><img src="../assets/portrait-banner.jpg" alt="Schwarzweiß-Porträt von Katharina Garrard mit Violine" loading="lazy" style="object-position:30% center"></div>
       <div class="tx">
         <div class="k">D</div>
-        <h3>Weihnachts- und Neujahrsprogramm</h3>
-        <p>Für festliche Konzerte und Silvestergalas – von der Kirche bis zur großen Bühne.</p>
-        <div class="meta">Besetzung und Länge nach Absprache</div>
+        <h3 data-i18n="d1">Weihnachts- und Neujahrsprogramm</h3>
+        <p data-i18n="d2">Für festliche Konzerte und Silvestergalas – von der Kirche bis zur großen Bühne.</p>
+        <div class="meta" data-i18n="d3">Besetzung und Länge nach Absprache</div>
       </div>
     </article>
   </div>
@@ -276,15 +308,15 @@
 <section class="block reel">
   <div class="head reveal">
     <div class="eyebrow">Showreel</div>
-    <h2>Sehen. Hören. Buchen.</h2>
+    <h2 data-i18n="sh">Sehen. Hören. Buchen.</h2>
   </div>
   <div class="player reveal" id="player">
-    <button type="button" data-yt="ECin9c702a8" aria-label="Showreel abspielen">
+    <button type="button" data-yt="ECin9c702a8" aria-label="Showreel abspielen" data-i18n-aria="play">
       <img src="../assets/yt-ECin9c702a8.jpg" alt="" loading="lazy">
       <span class="play"></span>
     </button>
   </div>
-  <p class="cap">Showreel – u. a. Potsdamer Schlössernacht. Das Video wird erst beim Klick von YouTube geladen.</p>
+  <p class="cap" data-i18n="sc">Showreel – u. a. Potsdamer Schlössernacht. Das Video wird erst beim Klick von YouTube geladen.</p>
 </section>
 
 <!-- 8 · Stages -->
@@ -298,7 +330,7 @@
 <!-- 9 · Quote -->
 <section class="block">
   <div class="quote reveal">
-    <blockquote>„Musik soll Herzen berühren und Gefühle entfalten.“</blockquote>
+    <blockquote data-i18n="qt">„Musik soll Herzen berühren und Gefühle entfalten.“</blockquote>
     <cite>Katharina Garrard</cite>
   </div>
 </section>
@@ -308,28 +340,31 @@
   <div class="bg"><img src="../assets/yt-SZQoA-dOZ3I.jpg" alt="" loading="lazy"></div>
   <div class="in reveal">
     <div class="eyebrow" style="color:#e3cfd8">Booking</div>
-    <h2>Ihr Abend mit Katharina</h2>
-    <p>Nennen Sie uns Datum, Ort, Gästezahl und Wunschformat. Wir prüfen die Verfügbarkeit und senden Ihnen ein individuelles Angebot. Gage auf Anfrage.</p>
-    <p>Für Events in Deutschland, Europa und weltweit.</p>
+    <h2 data-i18n="bh">Ihr Abend mit Katharina</h2>
+    <p data-i18n="p1">Nennen Sie uns Datum, Ort, Gästezahl und Wunschformat. Wir prüfen die Verfügbarkeit und senden Ihnen ein individuelles Angebot. Gage auf Anfrage.</p>
+    <p data-i18n="p2">Für Events in Deutschland, Europa und weltweit.</p>
     <div class="btns">
-      <a class="btn main" href="mailto:o.felix@katharinagarrard.com?subject=Konzertanfrage%20Katharina%20Garrard">Jetzt anfragen</a>
+      <a class="btn main" id="askBtn" href="mailto:o.felix@katharinagarrard.com?subject=Konzertanfrage%20Katharina%20Garrard" data-i18n="ask">Jetzt anfragen</a>
       <a class="btn ghost" href="tel:+491723134200">+49 172 3134200</a>
-      <a class="btn ghost" href="../presskit/Katharina-Garrard-Pressemappe-DE.pdf" target="_blank" rel="noopener">Pressemappe (PDF)</a>
+      <a class="btn ghost" id="pdfBtn" href="../presskit/Katharina-Garrard-Pressemappe-DE.pdf" target="_blank" rel="noopener" data-i18n="pdf">Pressemappe (PDF)</a>
     </div>
     <div class="sig">
       <b>Osvaldo Felix</b><br>
-      Agent von Katharina Garrard<br>
+      <span data-i18n="agent">Agent von Katharina Garrard</span><br>
       O-Felix Booking &amp; Management<br>
       <a href="mailto:o.felix@katharinagarrard.com">o.felix@katharinagarrard.com</a><br>
-      Telefon für Konzertanfragen: <a href="tel:+491723134200">+49 172 3134200</a>
+      <span data-i18n="tel">Telefon für Konzertanfragen:</span> <a href="tel:+491723134200">+49 172 3134200</a>
     </div>
   </div>
 </section>
 
 <footer>
-  <a href="../">Zur vollständigen Booking-Seite</a> · <a href="../presskit/Katharina-Garrard-Press-Kit-EN.pdf" target="_blank" rel="noopener">Press Kit (EN)</a> · Fotos: Katharina Garrard, u. a. Bernhard Labecki
+  <a href="../" id="fullLink" data-i18n="full">Zur vollständigen Booking-Seite</a> · <span data-i18n="photos">Fotos: Katharina Garrard, u. a. Bernhard Labecki</span>
 </footer>
 
+<script src="i18n-1.js"></script>
+<script src="i18n-2.js"></script>
+<script src="i18n-3.js"></script>
 <script>
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -338,9 +373,88 @@
   function ease(t){return 1-Math.pow(1-t,3);}
 
   // split statement into words
-  var w=document.getElementById('words');
-  w.innerHTML=w.textContent.split(' ').map(function(x){return '<span>'+x+'</span>';}).join(' ');
-  var spans=w.querySelectorAll('span');
+  var w=document.getElementById('words'), spans=[];
+  function splitWords(){
+    var txt=w.textContent; w.textContent='';
+    txt.split(' ').forEach(function(x,i){ if(i) w.appendChild(document.createTextNode(' ')); var s=document.createElement('span'); s.textContent=x; w.appendChild(s); });
+    spans=w.querySelectorAll('span');
+  }
+
+  // ---------- languages ----------
+  var T=window.KG_I18N||{};
+  var LANGS=[
+    ['de','DE','Deutsch','Deutschland · Österreich'],['de-CH','CH','Deutsch','Schweiz · Liechtenstein'],
+    ['en','EN','English','United Kingdom · Ireland'],['en-US','US','English','United States'],
+    ['fr','FR','Français','France · Belgique · Suisse · Luxembourg'],['it','IT','Italiano','Italia · Svizzera · San Marino'],
+    ['es','ES','Español','España'],['pt','PT','Português','Portugal · Brasil'],
+    ['nl','NL','Nederlands','Nederland · België'],['da','DA','Dansk','Danmark'],
+    ['sv','SV','Svenska','Sverige'],['no','NO','Norsk','Norge'],
+    ['fi','FI','Suomi','Suomi'],['pl','PL','Polski','Polska'],
+    ['cs','CS','Čeština','Česko'],['sk','SK','Slovenčina','Slovensko'],
+    ['hu','HU','Magyar','Magyarország'],['ro','RO','Română','România · Moldova'],
+    ['bg','BG','Български','България'],['el','EL','Ελληνικά','Ελλάδα · Κύπρος'],
+    ['hr','HR','Hrvatski','Hrvatska'],['sl','SL','Slovenščina','Slovenija'],
+    ['lt','LT','Lietuvių','Lietuva'],['lv','LV','Latviešu','Latvija'],
+    ['et','ET','Eesti','Eesti'],['tr','TR','Türkçe','Türkiye'],
+    ['uk','UK','Українська','Україна'],['ar','AR','العربية','الإمارات · دبي']
+  ];
+  var MAIN={de:'de','de-CH':'de',en:'en','en-US':'en',fr:'fr',it:'it',es:'es',pt:'pt',nl:'nl',da:'da',sv:'sv',no:'no',pl:'pl'};
+  var cur='de', numLoc='de-DE';
+  function pick(code){
+    if(!code) return null; code=String(code);
+    if(T[code]) return code;
+    var c=code.toLowerCase(), base=c.split('-')[0];
+    if(base==='de'&&/-(ch|li)$/.test(c)) return 'de-CH';
+    if(base==='en'&&/-us$/.test(c)) return 'en-US';
+    if(base==='nb'||base==='nn') return 'no';
+    return T[base]?base:null;
+  }
+  function initial(){
+    var q=null; try{q=new URLSearchParams(location.search).get('lang');}catch(e){}
+    var l=pick(q); if(l) return l;
+    try{l=pick(localStorage.getItem('kg-lang')); if(l) return l;}catch(e){}
+    var nav=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language];
+    for(var i=0;i<nav.length;i++){l=pick(nav[i]); if(l) return l;}
+    return 'de';
+  }
+  function fmt(n,plus){return Number(n).toLocaleString(numLoc)+(plus?'+':'');}
+  function apply(lang){
+    var t=T[lang]; if(!t) return; cur=lang;
+    var html=document.documentElement;
+    html.lang=lang==='no'?'nb':lang; html.dir=lang==='ar'?'rtl':'ltr';
+    numLoc=lang==='ar'?'en-US':(lang==='no'?'nb-NO':lang);
+    document.querySelectorAll('[data-i18n]').forEach(function(el){var v=t[el.getAttribute('data-i18n')]; if(v!=null) el.textContent=v;});
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){var v=t[el.getAttribute('data-i18n-aria')]; if(v) el.setAttribute('aria-label',v);});
+    splitWords();
+    document.getElementById('askBtn').href='mailto:o.felix@katharinagarrard.com?subject='+encodeURIComponent(t.subj);
+    var pdf=(lang==='de'||lang==='de-CH')?'Katharina-Garrard-Pressemappe-DE.pdf':'Katharina-Garrard-Press-Kit-EN.pdf';
+    if(window.KG_PDF&&window.KG_PDF[lang]) pdf=window.KG_PDF[lang];
+    document.getElementById('pdfBtn').href='../presskit/'+pdf;
+    document.getElementById('fullLink').href='../?lang='+(MAIN[lang]||'en');
+    document.querySelectorAll('[data-count]').forEach(function(b){b.textContent=fmt(b.getAttribute('data-count'),b.hasAttribute('data-plus'));});
+    var item=LANGS.filter(function(x){return x[0]===lang;})[0];
+    document.getElementById('langCur').textContent=item?item[1]:lang.toUpperCase();
+    document.querySelectorAll('#langList button').forEach(function(b){b.setAttribute('aria-current',b.getAttribute('data-l')===lang?'true':'false');});
+    try{localStorage.setItem('kg-lang',lang);}catch(e){}
+    try{var u=new URL(location.href); u.searchParams.set('lang',lang); history.replaceState(null,'',u);}catch(e){}
+  }
+  var list=document.getElementById('langList'), panel=document.getElementById('langPanel'), lbtn=document.getElementById('langBtn');
+  LANGS.forEach(function(x){
+    if(!T[x[0]]) return;
+    var li=document.createElement('li'), b=document.createElement('button');
+    b.type='button'; b.setAttribute('data-l',x[0]); b.lang=x[0]==='no'?'nb':x[0];
+    if(x[0]==='ar') b.dir='rtl';
+    var bb=document.createElement('b'); bb.textContent=x[2]; var sm=document.createElement('small'); sm.textContent=x[3];
+    b.appendChild(bb); b.appendChild(sm); li.appendChild(b); list.appendChild(li);
+    b.addEventListener('click',function(){apply(x[0]); closeP(); onScroll();});
+  });
+  function openP(){panel.hidden=false; lbtn.setAttribute('aria-expanded','true'); var a=list.querySelector('[aria-current=true]'); if(a) a.focus();}
+  function closeP(){panel.hidden=true; lbtn.setAttribute('aria-expanded','false');}
+  lbtn.addEventListener('click',function(e){e.stopPropagation(); panel.hidden?openP():closeP();});
+  document.addEventListener('click',function(e){if(!panel.hidden&&!document.getElementById('lang').contains(e.target)) closeP();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){closeP(); lbtn.focus();}});
+  splitWords();
+  apply(initial());
 
   var zoom=document.getElementById('zoom'), fig=zoom.querySelector('figure'), zimg=fig.querySelector('img'),
       shade=zoom.querySelector('.shade'), over=zoom.querySelector('.over');
@@ -382,7 +496,7 @@
   function count(el){
     var to=+el.getAttribute('data-count'), plus=el.hasAttribute('data-plus'), t0=null;
     function step(ts){if(!t0)t0=ts;var k=clamp((ts-t0)/1600,0,1);
-      el.textContent=Math.round(to*ease(k)).toLocaleString('de-DE')+(plus?'+':'');
+      el.textContent=fmt(Math.round(to*ease(k)),plus);
       if(k<1)requestAnimationFrame(step);}
     requestAnimationFrame(step);
   }
