@@ -147,3 +147,7 @@ full:"إلى صفحة الحجز الكاملة", photos:"الصور: Katharina 
     .replace(/interval/g,'intermission').replace(/Enquire/g,'Inquire').replace(/enquiries/g,'inquiries').replace(/enquiry/g,'inquiry');}
   T['en-US']=us;
 })(window.KG_I18N);
+
+/* press kit PDF per language (in ../presskit/) */
+window.KG_PDF = {"de":"Katharina-Garrard-Pressemappe-DE.pdf","de-CH":"Katharina-Garrard-Pressemappe-DE.pdf","en":"Katharina-Garrard-Press-Kit-EN.pdf","en-US":"Katharina-Garrard-Press-Kit-EN.pdf"};
+["fr","it","es","pt","nl","da","sv","no","fi","pl","cs","sk","hu","ro","bg","el","hr","sl","lt","lv","et","tr","uk","ar"].forEach(function(l){window.KG_PDF[l]="Katharina-Garrard-Presskit-"+l.toUpperCase()+".pdf";});
