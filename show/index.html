@@ -151,6 +151,9 @@
   .lang-list button[aria-current=true]{background:var(--rose);color:#fff}
   .lang-list b{display:block;font-weight:500;font-size:.95rem}
   .lang-list small{display:block;font-size:.74rem;opacity:.7}
+  .flag{width:22px;height:16.5px;border-radius:3px;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+  .lang-btn .flag{width:20px;height:15px}
+  .lang-list button{display:flex;align-items:center;gap:11px}
   .lang{right:auto;inset-inline-end:clamp(12px,3vw,40px)}
   [dir=rtl] .bar{padding-right:clamp(18px,4vw,48px);padding-left:calc(clamp(18px,4vw,48px) + 104px)}
   [dir=rtl] .eyebrow,[dir=rtl] .roles,[dir=rtl] .meta,[dir=rtl] .btn,[dir=rtl] .scroll-hint,[dir=rtl] .zoom .over p,[dir=rtl] .arch .name p,[dir=rtl] .cta-mini{letter-spacing:.02em}
@@ -188,7 +191,7 @@
 <div class="lang" id="lang">
   <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langPanel">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5S9.4 5.2 12 2.5z"/></svg>
-    <span id="langCur">DE</span>
+    <img class="flag" id="langFlag" src="../assets/flags/de.svg" alt="" width="20" height="15"><span id="langCur">DE</span>
   </button>
   <div class="lang-panel" id="langPanel" hidden>
     <div class="lang-title" data-i18n="lang">Sprache</div>
@@ -398,6 +401,8 @@
     ['et','ET','Eesti','Eesti'],['tr','TR','Türkçe','Türkiye'],
     ['uk','UK','Українська','Україна'],['ar','AR','العربية','الإمارات · دبي']
   ];
+  var FLAG={de:'de','de-CH':'ch',en:'gb','en-US':'us',fr:'fr',it:'it',es:'es',pt:'pt',nl:'nl',da:'dk',sv:'se',no:'no',fi:'fi',pl:'pl',cs:'cz',sk:'sk',hu:'hu',ro:'ro',bg:'bg',el:'gr',hr:'hr',sl:'si',lt:'lt',lv:'lv',et:'ee',tr:'tr',uk:'ua',ar:'ae'};
+  function flagSrc(l){return '../assets/flags/'+(FLAG[l]||'de')+'.svg';}
   var MAIN={de:'de','de-CH':'de',en:'en','en-US':'en',fr:'fr',it:'it',es:'es',pt:'pt',nl:'nl',da:'da',sv:'sv',no:'no',pl:'pl'};
   var cur='de', numLoc='de-DE';
   function pick(code){
@@ -434,6 +439,7 @@
     document.querySelectorAll('[data-count]').forEach(function(b){b.textContent=fmt(b.getAttribute('data-count'),b.hasAttribute('data-plus'));});
     var item=LANGS.filter(function(x){return x[0]===lang;})[0];
     document.getElementById('langCur').textContent=item?item[1]:lang.toUpperCase();
+    document.getElementById('langFlag').src=flagSrc(lang);
     document.querySelectorAll('#langList button').forEach(function(b){b.setAttribute('aria-current',b.getAttribute('data-l')===lang?'true':'false');});
     try{localStorage.setItem('kg-lang',lang);}catch(e){}
     try{var u=new URL(location.href); u.searchParams.set('lang',lang); history.replaceState(null,'',u);}catch(e){}
@@ -444,8 +450,9 @@
     var li=document.createElement('li'), b=document.createElement('button');
     b.type='button'; b.setAttribute('data-l',x[0]); b.lang=x[0]==='no'?'nb':x[0];
     if(x[0]==='ar') b.dir='rtl';
-    var bb=document.createElement('b'); bb.textContent=x[2]; var sm=document.createElement('small'); sm.textContent=x[3];
-    b.appendChild(bb); b.appendChild(sm); li.appendChild(b); list.appendChild(li);
+    var fl=document.createElement('img'); fl.className='flag'; fl.src=flagSrc(x[0]); fl.alt=''; fl.width=22; fl.height=17; fl.loading='lazy';
+    var tx=document.createElement('span'); var bb=document.createElement('b'); bb.textContent=x[2]; var sm=document.createElement('small'); sm.textContent=x[3];
+    tx.appendChild(bb); tx.appendChild(sm); b.appendChild(fl); b.appendChild(tx); li.appendChild(b); list.appendChild(li);
     b.addEventListener('click',function(){apply(x[0]); closeP(); onScroll();});
   });
   function openP(){panel.hidden=false; lbtn.setAttribute('aria-expanded','true'); var a=list.querySelector('[aria-current=true]'); if(a) a.focus();}
